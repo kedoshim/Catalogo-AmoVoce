@@ -6,27 +6,27 @@
  * basta atualizar as propriedades deste objeto.
  */
 export const activeCampaign = {
-  enabled: true,
-  id: "dia-das-criancas-2026",
-  name: "Dia das Crianças",
-  dates: "Até 12 de Outubro",
+  enabled: false,
+  id: "campanha-sazonal",
+  name: "Campanha Sazonal",
+  dates: "",
 
   // Banner no topo da página
   topBanner: {
-    enabled: true,
+    enabled: false,
     badge: "Edição Especial",
-    text: "🎒 Dia das Crianças Amo Você: Nova cesta Amo Descobrir por apenas R$ 74,90! Vagas limitadas para entrega.",
+    text: "",
     ctaText: "Ver Cesta Especial",
-    targetCardId: "card-amo-descobrir"
+    targetCardId: ""
   },
 
   // Destaque visual na barra de atalhos rápidos (Category Nav)
   categoryNavHighlight: {
-    categorySlug: "infantil",
-    badgeText: "Especial 🎈",
-    chipText: "🧸 Infantil • Especial 🎈"
+    categorySlug: "",
+    badgeText: "",
+    chipText: ""
   },
 
   // IDs dos produtos sazonais vinculados
-  seasonalProductIds: ["amo-descobrir"]
+  seasonalProductIds: []
 };

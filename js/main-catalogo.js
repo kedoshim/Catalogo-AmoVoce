@@ -79,9 +79,9 @@ function initCampaign(campaign) {
   if (heroContent && heroTitle) {
     const heroPill = document.createElement("a");
     heroPill.className = "hero-campaign-pill";
-    const targetId = campaign.topBanner?.targetCardId || "card-amo-descobrir";
+    const targetId = campaign.topBanner?.targetCardId || "";
     heroPill.href = `#${targetId}`;
-    heroPill.innerHTML = `<span>🎒</span> <strong>Especial ${campaign.name}</strong> • Edição Limitada <span>→</span>`;
+    heroPill.innerHTML = `<span>✨</span> <strong>Especial ${campaign.name}</strong> • Edição Limitada <span>→</span>`;
     heroPill.addEventListener("click", (e) => {
       e.preventDefault();
       scrollToCard(targetId);
