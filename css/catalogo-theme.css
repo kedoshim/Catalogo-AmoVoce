@@ -18,6 +18,7 @@
   --campaign-banner-height: 0px;
 
   /* Cores Oficiais das Seções de Categoria */
+  --bg-cat-natal: #F4EAD9;
   --bg-cat-cafe: #F7E8E4;
   --bg-cat-bem-estar: #EEF3E8;
   --bg-cat-doces: #F8ECEF;
@@ -354,6 +355,11 @@ body {
 }
 
 /* Cores específicas conforme especificação do SDD */
+.cat-natal {
+  background-color: var(--bg-cat-natal);
+  border-bottom: 1px solid rgba(201, 158, 82, 0.25);
+}
+
 .cat-cafe-da-manha {
   background-color: var(--bg-cat-cafe);
 }
@@ -437,6 +443,13 @@ body {
   background-color: rgba(74, 59, 55, 0.04);
 }
 
+.basket-card-media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
 .basket-card-image {
   width: 100%;
   height: 100%;
@@ -448,6 +461,60 @@ body {
 
 .basket-card:hover .basket-card-image {
   transform: scale(1.04);
+}
+
+.basket-card-natal {
+  border-color: rgba(222, 203, 169, 0.85);
+}
+
+.basket-card-natal .basket-card-image {
+  object-position: center 62%;
+}
+
+.basket-card-natal-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1E5236;
+  margin-bottom: 6px;
+}
+
+.basket-card-natal .basket-card-price {
+  color: #A51C24;
+}
+
+.basket-card-natal .basket-card-action {
+  background-color: #A51C24;
+  box-shadow: 0 6px 18px rgba(165, 28, 36, 0.24);
+}
+
+.basket-card-natal .basket-card-action:hover {
+  background-color: #8C161D;
+  box-shadow: 0 10px 24px rgba(165, 28, 36, 0.34);
+}
+
+.category-natal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space-16);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  background: #1E5236;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(30, 82, 54, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.category-natal-link:hover {
+  background: #153D27;
+  transform: translateY(-2px);
 }
 
 .basket-card-badges-wrap {
@@ -1139,4 +1206,64 @@ body {
   box-shadow: 0 0 24px rgba(168, 85, 247, 0.45), 0 20px 35px rgba(74, 59, 55, 0.15) !important;
   transform: translateY(-6px) scale(1.02);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tema Sazonal de Natal (Cor sólida Vermelho + Bege + Verde Pinheiro) */
+.campaign-banner.campaign-theme-natal {
+  background: #A51C24;
+  box-shadow: 0 4px 16px rgba(125, 18, 25, 0.28);
+}
+
+.campaign-banner.campaign-theme-natal .campaign-banner-badge {
+  background: rgba(250, 244, 234, 0.16);
+  border-color: rgba(250, 244, 234, 0.45);
+  color: #FAF4EA;
+}
+
+.campaign-banner.campaign-theme-natal .campaign-banner-cta {
+  background: #FAF4EA;
+  color: #7D1219;
+  text-decoration: none;
+  border: 1px solid #DECBA9;
+}
+
+.campaign-banner.campaign-theme-natal .campaign-banner-cta:hover {
+  background: #FFFFFF;
+}
+
+.hero-campaign-pill.campaign-theme-natal {
+  background: #FAF4EA;
+  border: 1px solid #DECBA9;
+  color: #1E5236;
+}
+
+.hero-campaign-pill.campaign-theme-natal:hover {
+  background: #A51C24;
+  border-color: #A51C24;
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(165, 28, 36, 0.28);
+}
+
+.category-nav-chip.chip-campaign-active.campaign-theme-natal {
+  background: #FAF4EA !important;
+  border: 1.5px solid #D4AF6A !important;
+  color: #1E5236 !important;
+  box-shadow: 0 0 10px rgba(212, 175, 106, 0.32);
+  animation: pulse-campaign-natal 3s infinite ease-in-out;
+}
+
+.category-nav-chip.chip-campaign-active.campaign-theme-natal:hover {
+  background: #A51C24 !important;
+  color: #FFFFFF !important;
+  border-color: #A51C24 !important;
+  box-shadow: 0 4px 16px rgba(165, 28, 36, 0.35);
+}
+
+@keyframes pulse-campaign-natal {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(201, 158, 82, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(201, 158, 82, 0.55), 0 0 0 2px rgba(201, 158, 82, 0.2);
+  }
 }

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Especial de Natal Amo Você 🎄 — Presentes a partir de R$ 49,90</title>
+        <meta
+            name="description"
+            content="4 opções artesanais de Natal (de R$ 49,90 a R$ 159,90) + catálogo completo em Juiz de Fora. Encomendas abertas!"
+        />
+        <link rel="icon" href="img/icons/heart.svg" type="image/x-icon" />
+
+        <!-- Open Graph / WhatsApp Preview -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://kedoshim.github.io/Catalogo-AmoVoce/natal.html" />
+        <meta property="og:title" content="Especial de Natal Amo Você 🎄 — Presentes a partir de R$ 49,90" />
+        <meta
+            property="og:description"
+            content="4 opções artesanais de Natal (de R$ 49,90 a R$ 159,90) + catálogo completo em Juiz de Fora. Encomendas abertas!"
+        />
+        <meta property="og:image" content="https://kedoshim.github.io/Catalogo-AmoVoce/img/natal-26/encanto_1.jpeg" />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <!-- Google Fonts Oficiais: Playfair Display + Montserrat -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+            rel="stylesheet"
+        />
+
+        <link rel="stylesheet" href="css/base.css" />
+        <link rel="stylesheet" href="css/catalogo-theme.css" />
+        <link rel="stylesheet" href="css/natal-26-theme.css" />
+
+        <script src="js/main-natal-26.js" type="module" defer></script>
+    </head>
+    <body class="natal-page">
+        <!-- Topbar Natalina -->
+        <header id="topbar" class="topbar natal-topbar clear">
+            <a href="index.html" class="topbar-brand" aria-label="Amo Você Cestas - Catálogo Completo">
+                <img src="img/icons/logo.png" alt="Amo Você Cestas" class="logo" />
+            </a>
+            <nav id="navbar" class="natal-navbar" aria-label="Navegação Especial de Natal">
+                <a href="#vitrine-natal">Cestas de Natal</a>
+                <a href="#adicionais-natal">Adicionais</a>
+                <a href="#instrucoes">Como Pedir</a>
+                <a href="index.html" class="natal-nav-catalog-link">Catálogo Completo</a>
+            </nav>
+        </header>
+
+        <!-- Hero Natalino Editorial (Vermelho Papel + Luzinhas 4 pontas + Vitrine Fotográfica) -->
+        <section class="natal-hero">
+            <div class="natal-hero-snow" aria-hidden="true"></div>
+            <div class="natal-hero-lights" id="natal-hero-lights" aria-hidden="true"></div>
+            <div class="natal-hero-grid">
+                <div class="natal-hero-copy">
+                    <div class="natal-hero-eyebrow">Natal 2026 • Juiz de Fora, MG</div>
+                    <h1 class="natal-hero-title">Presentes que guardam a magia do Natal.</h1>
+                    <p class="natal-hero-subtitle">
+                        4 opções artesanais feitas à mão a partir de <strong>R$ 49,90</strong>
+                    </p>
+                    <p class="natal-hero-note">Edição limitada</p>
+                    <div class="natal-hero-actions">
+                        <a href="#vitrine-natal" class="natal-cta-cream">Ver as 4 Cestas</a>
+                        <a
+                            href="https://api.whatsapp.com/send?phone=5532991162238&text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20um%20presente%20do%20Especial%20de%20Natal%20Amo%20Voc%C3%AA.%20%F0%9F%8E%84"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="natal-cta-outline"
+                        >
+                            <img src="img/icons/whatsapp.svg" alt="WhatsApp" />
+                            <span>Encomendar no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="natal-hero-showcase" aria-label="Prévia das cestas de Natal">
+                    <a href="#card-doce-lembranca" class="natal-showcase-frame natal-showcase-left" aria-label="Ver Doce Lembrança">
+                        <img src="img/natal-26/lembranca.jpeg" alt="Cesta Doce Lembrança" />
+                    </a>
+                    <a href="#card-encanto-de-natal" class="natal-showcase-frame natal-showcase-main" aria-label="Ver Encanto de Natal">
+                        <img src="img/natal-26/encanto_1.jpeg" alt="Cesta Encanto de Natal" />
+                    </a>
+                    <a href="#card-vila-encantada" class="natal-showcase-frame natal-showcase-right" aria-label="Ver Vila Encantada">
+                        <img src="img/natal-26/vila.jpeg" alt="Cesta Vila Encantada" />
+                    </a>
+                </div>
+            </div>
+            <div class="natal-gingham-ribbon" aria-hidden="true"></div>
+        </section>
+
+        <!-- Vitrine das 4 Cestas de Natal (Bege Quente Artesanal) -->
+        <section id="vitrine-natal" class="natal-vitrine-section">
+            <div class="category-container">
+                <div class="category-header natal-section-header">
+                    <span class="natal-section-eyebrow">Especial de Natal Amo Você</span>
+                    <h2 class="category-title natal-section-title">Escolha o Presente Ideal</h2>
+                    <p class="category-subtitle">
+                        Do mimo perfeito para amigo oculto até a cesta completa para encantar quem você ama.
+                    </p>
+                </div>
+
+                <div id="natal-baskets-root" class="natal-baskets-root"></div>
+            </div>
+        </section>
+
+        <!-- Bloco: Presentes em Quantidade (Verde Pinheiro discreto + Estrelinhas) -->
+        <section class="natal-bulk-section" aria-label="Encomendas em quantidade">
+            <div class="natal-bulk-card">
+                <div class="natal-bulk-lights" id="natal-bulk-lights" aria-hidden="true"></div>
+                <div class="natal-bulk-content">
+                    <h2 class="natal-bulk-title">Encomendas em quantidade?</h2>
+                    <p class="natal-bulk-desc">
+                        Também montamos lembranças para equipes. Consulte disponibilidade pelo WhatsApp.
+                    </p>
+                </div>
+                <a
+                    href="https://api.whatsapp.com/send?phone=5532991162238&text=Ol%C3%A1!%20Gostaria%20de%20consultar%20encomendas%20de%20Natal%20em%20quantidade.%20%F0%9F%8E%84"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="natal-bulk-cta"
+                >
+                    <img src="img/icons/whatsapp.svg" alt="WhatsApp" />
+                    <span>Consultar no WhatsApp</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Adicionais Recomendados para o Natal -->
+        <section id="adicionais-natal" class="natal-extras-section">
+            <div class="title-header">
+                <span class="natal-section-eyebrow">Personalize seu Presente</span>
+                <h2 class="title">Adicionais para o Natal</h2>
+                <p class="subtitle">
+                    Pequenos toques personalizados para deixar a entrega ainda mais emocionante.
+                </p>
+            </div>
+
+            <div class="natal-extras-grid">
+                <article class="extras-container natal-extra-card">
+                    <img src="img/extras/polaroid.png" alt="Foto Polaroid" loading="lazy" />
+                    <div class="item-name">
+                        <h3 class="title">Foto Polaroid</h3>
+                        <p class="extra-desc">
+                            Tem coisa mais gostosa que revirar uma caixa de memórias anos depois? A gente coloca ali, junto com a cesta, um clique pra guardar esse momento pra sempre.
+                        </p>
+                        <p class="price">R$ 10,00 <span class="price-unit">/ un.</span></p>
+                    </div>
+                </article>
+
+                <article class="extras-container natal-extra-card">
+                    <img src="img/extras/nome.jpg" alt="Nome escrito" loading="lazy" />
+                    <div class="item-name">
+                        <h3 class="title">Nome escrito</h3>
+                        <p class="extra-desc">
+                            Nada mais pessoal do que ver o próprio nome ali, feito especialmente pra quem recebe. É o detalhe que transforma "uma cesta" em "a cesta dela/dele".
+                        </p>
+                        <p class="price">R$ 10,00</p>
+                    </div>
+                </article>
+            </div>
+
+            <p class="natal-extras-footnote">
+                💡 Para incluir no seu pedido, basta avisar no WhatsApp ao reservar sua cesta.
+            </p>
+        </section>
+
+        <!-- Ponte para o Catálogo Tradicional -->
+        <section class="natal-catalog-bridge" aria-label="Catálogo tradicional">
+            <div class="natal-bridge-card">
+                <div class="natal-bridge-text">
+                    <span class="natal-bridge-eyebrow">Mais opções para celebrar</span>
+                    <h2 class="natal-bridge-title">Procurando café da manhã ou cestas maiores?</h2>
+                    <p class="natal-bridge-desc">
+                        Também estamos aceitando encomendas de todo o nosso catálogo tradicional neste Natal (café da manhã, bem-estar, doces, celebração, infantil e happy hour).
+                    </p>
+                </div>
+                <a href="index.html" class="btn-primary natal-btn-red natal-bridge-cta">
+                    <span>Ver Catálogo Completo</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Seção de Instruções e Pedidos -->
+        <section id="instrucoes" class="instructions-section natal-instructions">
+            <div class="instructions-header">
+                <h2>Como Fazer seu Pedido</h2>
+                <p>Em apenas 3 passos simples, organizamos a entrega do seu presente de Natal com todo carinho.</p>
+            </div>
+
+            <div class="instructions-steps">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3>Escolha a Cesta</h3>
+                    <p>Selecione a opção natalina ideal para a pessoa especial ou explore também nosso catálogo tradicional.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3>Personalize os Detalhes</h3>
+                    <p>Chame nossa equipe no WhatsApp para incluir adicionais, mensagem do cartão e confirmar a disponibilidade.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3>Agende e Confirme</h3>
+                    <p>Informe o endereço e o melhor horário de entrega. Finalize com pagamento via PIX ou Cartão.</p>
+                </div>
+            </div>
+
+            <div class="instructions-logistics">
+                <h3 class="logistics-title">Informações Importantes para Sua Entrega</h3>
+                <div class="logistics-grid">
+                    <div class="logistics-item">
+                        <span class="logistics-label">Antecedência</span>
+                        <span class="logistics-desc">Recomendamos pelo menos 24 horas de antecedência para garantir vaga na data desejada.</span>
+                    </div>
+                    <div class="logistics-item">
+                        <span class="logistics-label">Entregas</span>
+                        <span class="logistics-desc">Realizadas em horário agendado de carro, de segunda a sábado. Não realizamos entregas aos domingos.</span>
+                    </div>
+                    <div class="logistics-item">
+                        <span class="logistics-label">Frete</span>
+                        <span class="logistics-desc">Calculado sob consulta com base no bairro de entrega em Juiz de Fora e proximidades.</span>
+                    </div>
+                    <div class="logistics-item">
+                        <span class="logistics-label">Pix ou cartão de crédito*</span>
+                        <span class="logistics-desc">Valores válidos para pagamento via Pix. Para pagamento com cartão de crédito, será aplicado acréscimo de 6%. O pedido é confirmado após a identificação do pagamento.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions-action-wrap">
+                <a
+                    href="https://api.whatsapp.com/send?phone=5532991162238&text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20do%20Especial%20de%20Natal.%20%F0%9F%8E%84"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary natal-btn-red"
+                >
+                    Pedir pelo WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <!-- Botão Flutuante do WhatsApp -->
+        <a
+            href="https://api.whatsapp.com/send?phone=5532991162238&text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20Especial%20de%20Natal%20Amo%20Voc%C3%AA.%20%F0%9F%8E%84"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-float natal-whatsapp-float"
+            aria-label="Falar no WhatsApp"
+        >
+            <img src="img/icons/whatsapp.svg" alt="WhatsApp" />
+            <span>Pedir no WhatsApp</span>
+        </a>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>© Amo Você Cestas e Presentes • Juiz de Fora - MG • @amovocecestas</p>
+        </footer>
+    </body>
+</html>

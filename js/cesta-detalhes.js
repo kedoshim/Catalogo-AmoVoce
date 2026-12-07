@@ -27,7 +27,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const urlParams = new URLSearchParams(window.location.search);
   const productId = urlParams.get("id");
+  const from = urlParams.get("from");
   const product = products.find((p) => p.id === productId);
+
+  if (from === "natal") {
+    const backBtn = document.getElementById("btn-back");
+    if (backBtn) {
+      backBtn.href = "natal.html";
+      const labelSpan = backBtn.querySelector("span:last-child");
+      if (labelSpan) {
+        labelSpan.textContent = "Voltar para o Especial de Natal";
+      }
+    }
+  }
 
   // 1. Caso de Erro / Produto não encontrado
   if (!product) {
@@ -44,13 +56,31 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  // 2. Atualizar título da página e dados de SEO
+  // 2. Atualizar título da página, tema sazonal e dados de SEO
   document.title = `${product.title} — R$ ${product.price} | Amo Você Cestas`;
+  if (product.category === "natal") {
+    document.body.classList.add("detail-natal-theme");
+
+    const topbarEl = document.querySelector(".detail-topbar");
+    const ginghamBar = document.createElement("div");
+    ginghamBar.className = "detail-natal-gingham-bar";
+    ginghamBar.setAttribute("aria-hidden", "true");
+    if (topbarEl && topbarEl.parentNode) {
+      topbarEl.parentNode.insertBefore(ginghamBar, topbarEl.nextSibling);
+      const syncGinghamOffset = () => {
+        ginghamBar.style.marginTop = `${topbarEl.offsetHeight}px`;
+      };
+      syncGinghamOffset();
+      window.addEventListener("resize", syncGinghamOffset);
+    }
+  }
 
   // 3. Montar URLs do WhatsApp com mensagem personalizada
-  const whatsappMsg = encodeURIComponent(
-    `Olá! Gostaria de mais informações sobre a cesta ${product.title}.`
-  );
+  const rawWhatsappMsg =
+    product.category === "natal"
+      ? `Olá! Quero saber sobre a disponibilidade da cesta de Natal ${product.title} (R$ ${product.price}). 🎄`
+      : `Olá! Gostaria de mais informações sobre a cesta ${product.title}.`;
+  const whatsappMsg = encodeURIComponent(rawWhatsappMsg);
   const whatsappUrl = `https://api.whatsapp.com/send?phone=5532991162238&text=${whatsappMsg}`;
 
   if (floatingCta) {
@@ -70,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
   mainWrapper.setAttribute("title", "Clique para ampliar a foto");
 
   const mainImg = document.createElement("img");
-  mainImg.className = "main-photo";
+  mainImg.className = `main-photo${product.category === "natal" ? " natal-detail-photo" : ""}`;
   mainImg.alt = product.title;
   setImageWithFallback(mainImg, product.images[0]);
 
@@ -94,6 +124,9 @@ document.addEventListener("DOMContentLoaded", () => {
       thumbBtn.setAttribute("aria-label", `Ver foto ${index + 1} de ${product.title}`);
 
       const thumbImg = document.createElement("img");
+      if (product.category === "natal") {
+        thumbImg.className = "natal-detail-photo";
+      }
       setImageWithFallback(thumbImg, imgSrc);
       thumbImg.alt = `Miniatura ${index + 1}`;
 
@@ -239,8 +272,8 @@ document.addEventListener("DOMContentLoaded", () => {
     root.appendChild(highlightsSection);
   }
 
-  // 7. Seção de Ocasiões Indicadas
-  if (Array.isArray(product.occasions) && product.occasions.length > 0) {
+  // 7. Seção de Ocasiões Indicadas (omitida para produtos de Natal)
+  if (product.category !== "natal" && Array.isArray(product.occasions) && product.occasions.length > 0) {
     const occasionsSection = document.createElement("section");
     occasionsSection.className = "detail-section";
 
@@ -265,8 +298,8 @@ document.addEventListener("DOMContentLoaded", () => {
     root.appendChild(occasionsSection);
   }
 
-  // 8. Seção "Quem Costuma Escolher Esta Cesta"
-  if (Array.isArray(product.targetAudience) && product.targetAudience.length > 0) {
+  // 8. Seção "Quem Costuma Escolher Esta Cesta" (omitida para produtos de Natal)
+  if (product.category !== "natal" && Array.isArray(product.targetAudience) && product.targetAudience.length > 0) {
     const audienceSection = document.createElement("section");
     audienceSection.className = "detail-section";
 
@@ -290,23 +323,33 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 8b. Seção de Adicionais para Personalizar o Presente
-  if (Array.isArray(extras) && extras.length > 0) {
+  const allowedSet = Array.isArray(product.allowedExtras) ? new Set(product.allowedExtras) : null;
+  const unavailableSet = new Set(product.unavailableExtras || []);
+  const availableExtras = Array.isArray(extras)
+    ? extras.filter((extra) =>
+        allowedSet ? allowedSet.has(extra.id) : !unavailableSet.has(extra.id)
+      )
+    : [];
+
+  if (availableExtras.length > 0) {
     const extrasSection = document.createElement("section");
     extrasSection.className = "detail-section detail-extras-section";
+
+    const compactClass = availableExtras.length <= 2 ? " detail-extras-compact" : "";
 
     extrasSection.innerHTML = `
       <div class="detail-section-header">
         <h2 class="detail-section-title">✨ Adicionais para Encantar Ainda Mais</h2>
         <p class="detail-section-subtitle">Que tal personalizar seu presente? Você pode incluir qualquer um desses mimos ao fazer seu pedido:</p>
       </div>
-      <div class="detail-extras-grid" id="detail-extras-container"></div>
+      <div class="detail-extras-grid${compactClass}" id="detail-extras-container"></div>
       <div class="detail-extras-footer">
         <p>💡 <em>Deseja incluir algum adicional? Basta nos avisar no WhatsApp ao solicitar sua cesta!</em></p>
       </div>
     `;
 
     const extrasGrid = extrasSection.querySelector("#detail-extras-container");
-    extras.forEach((extra) => {
+    availableExtras.forEach((extra) => {
       const extraCard = document.createElement("div");
       extraCard.className = "detail-extra-card";
       extraCard.innerHTML = `
@@ -330,7 +373,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // 9. Assinatura Artesanal Amo Você
   const signatureSection = document.createElement("div");
   signatureSection.className = "signature-box";
+  const natalStarSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6Z"/></svg>`;
+  const natalStarsMarkup =
+    product.category === "natal"
+      ? `
+      <span class="signature-natal-star signature-star-tl" aria-hidden="true">${natalStarSvg}</span>
+      <span class="signature-natal-star signature-star-tr" aria-hidden="true">${natalStarSvg}</span>
+    `
+      : "";
+
   signatureSection.innerHTML = `
+    ${natalStarsMarkup}
     <div class="signature-logo-wrap">
       <img src="img/icons/logo.png" alt="Amo Você Cestas" class="signature-logo" />
     </div>

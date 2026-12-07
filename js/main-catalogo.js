@@ -3,6 +3,13 @@ import { activeCampaign } from "./campaign.config.js";
 
 const categories = [
   {
+    id: "cat-natal",
+    slug: "natal",
+    title: "🎄 Especial de Natal",
+    subtitle: "Lembranças e cestas artesanais exclusivas de Natal a partir de R$ 49,90 — edição limitada.",
+    className: "cat-natal"
+  },
+  {
     id: "cat-cafe",
     slug: "cafe-da-manha",
     title: "☕ Café da Manhã e Acolhimento",
@@ -73,19 +80,32 @@ function scrollToCard(cardId) {
 function initCampaign(campaign) {
   if (!campaign || !campaign.enabled) return;
 
-  // 1. Hero Pill Badge
+  const themeClass = campaign.theme ? `campaign-theme-${campaign.theme}` : "";
+
+  // 1. Hero Pill Badge (exibido apenas quando explicitamente habilitado)
   const heroContent = document.querySelector(".hero-content");
   const heroTitle = document.querySelector(".hero-title");
-  if (heroContent && heroTitle) {
+  if (campaign.heroPill?.enabled && heroContent && heroTitle) {
     const heroPill = document.createElement("a");
-    heroPill.className = "hero-campaign-pill";
-    const targetId = campaign.topBanner?.targetCardId || "";
-    heroPill.href = `#${targetId}`;
-    heroPill.innerHTML = `<span>✨</span> <strong>Especial ${campaign.name}</strong> • Edição Limitada <span>→</span>`;
-    heroPill.addEventListener("click", (e) => {
-      e.preventDefault();
-      scrollToCard(targetId);
-    });
+    heroPill.className = `hero-campaign-pill${themeClass ? ` ${themeClass}` : ""}`;
+
+    if (campaign.landingPageUrl) {
+      heroPill.href = campaign.landingPageUrl;
+    } else {
+      const targetId = campaign.topBanner?.targetCardId || "";
+      heroPill.href = `#${targetId}`;
+      heroPill.addEventListener("click", (e) => {
+        e.preventDefault();
+        scrollToCard(targetId);
+      });
+    }
+
+    if (campaign.theme === "natal") {
+      heroPill.innerHTML = `<span>🎄</span> <strong>Especial de ${campaign.name}</strong> • A partir de R$ 49,90 <span>→</span>`;
+    } else {
+      heroPill.innerHTML = `<span>✨</span> <strong>Especial ${campaign.name}</strong> • Edição Limitada <span>→</span>`;
+    }
+
     heroContent.insertBefore(heroPill, heroTitle);
   }
 
@@ -94,6 +114,9 @@ function initCampaign(campaign) {
     const chip = document.querySelector(`.category-nav-chip[href="#cat-${campaign.categoryNavHighlight.categorySlug}"]`);
     if (chip) {
       chip.classList.add("chip-campaign-active");
+      if (themeClass) {
+        chip.classList.add(themeClass);
+      }
       if (campaign.categoryNavHighlight.chipText) {
         chip.textContent = campaign.categoryNavHighlight.chipText;
       }
@@ -106,7 +129,7 @@ function initCampaign(campaign) {
 
   if (campaign.topBanner?.enabled && !isDismissed) {
     const banner = document.createElement("aside");
-    banner.className = "campaign-banner";
+    banner.className = `campaign-banner${themeClass ? ` ${themeClass}` : ""}`;
     banner.setAttribute("role", "complementary");
     banner.setAttribute("aria-label", campaign.name);
 
@@ -121,13 +144,21 @@ function initCampaign(campaign) {
     text.className = "campaign-banner-text";
     text.textContent = campaign.topBanner.text;
 
-    const cta = document.createElement("button");
-    cta.type = "button";
-    cta.className = "campaign-banner-cta";
-    cta.innerHTML = `${campaign.topBanner.ctaText || "Ver Cesta"} <span>→</span>`;
-    cta.addEventListener("click", () => {
-      scrollToCard(campaign.topBanner.targetCardId);
-    });
+    let cta;
+    if (campaign.topBanner.ctaUrl) {
+      cta = document.createElement("a");
+      cta.href = campaign.topBanner.ctaUrl;
+      cta.className = "campaign-banner-cta";
+      cta.innerHTML = `${campaign.topBanner.ctaText || "Ver Cesta"} <span>→</span>`;
+    } else {
+      cta = document.createElement("button");
+      cta.type = "button";
+      cta.className = "campaign-banner-cta";
+      cta.innerHTML = `${campaign.topBanner.ctaText || "Ver Cesta"} <span>→</span>`;
+      cta.addEventListener("click", () => {
+        scrollToCard(campaign.topBanner.targetCardId);
+      });
+    }
 
     const closeBtn = document.createElement("button");
     closeBtn.type = "button";
@@ -174,7 +205,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const categoryProducts = products.filter(
       (p) => p.category === cat.slug && (activeCampaign?.enabled || !activeCampaign?.seasonalProductIds?.includes(p.id))
     );
-    if (categoryProducts.length === 0) return;
+    const navChip = document.querySelector(`.category-nav-chip[href="#${cat.id}"]`);
+    if (categoryProducts.length === 0) {
+      if (navChip) navChip.style.display = "none";
+      return;
+    }
+    if (navChip) navChip.style.display = "";
 
     const section = document.createElement("section");
     section.id = cat.id;
@@ -196,6 +232,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     header.appendChild(title);
     header.appendChild(subtitle);
+
+    if (cat.slug === "natal") {
+      const natalLink = document.createElement("a");
+      natalLink.className = "category-natal-link";
+      natalLink.href = "natal.html";
+      natalLink.innerHTML = `Ver página exclusiva de Natal <span aria-hidden="true">→</span>`;
+      header.appendChild(natalLink);
+    }
+
     container.appendChild(header);
 
     const grid = document.createElement("div");
@@ -203,14 +248,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     categoryProducts.forEach((product) => {
       const card = document.createElement("article");
-      card.className = "basket-card";
+      card.className = `basket-card${product.category === "natal" ? " basket-card-natal" : ""}`;
       card.id = `card-${product.id}`;
 
-      // Media
+      // Media (sem chips sobrepostos nas fotos de Natal)
       const media = document.createElement("div");
       media.className = "basket-card-media";
 
-      if (product.tag || product.secondaryTag) {
+      if (product.category !== "natal" && (product.tag || product.secondaryTag)) {
         const badgeWrap = document.createElement("div");
         badgeWrap.className = "basket-card-badges-wrap";
 
@@ -231,16 +276,29 @@ document.addEventListener("DOMContentLoaded", function () {
         media.appendChild(badgeWrap);
       }
 
+      const mediaLink = document.createElement("a");
+      mediaLink.className = "basket-card-media-link";
+      mediaLink.href = `cesta.html?id=${product.id}`;
+      mediaLink.setAttribute("aria-label", `Ver detalhes de ${product.title}`);
+
       const img = document.createElement("img");
       img.className = "basket-card-image";
       img.alt = product.title;
       img.loading = "lazy";
       setImageWithFallback(img, product.images[0]);
-      media.appendChild(img);
+      mediaLink.appendChild(img);
+      media.appendChild(mediaLink);
 
       // Body
       const body = document.createElement("div");
       body.className = "basket-card-body";
+
+      if (product.category === "natal" && product.tag) {
+        const kicker = document.createElement("span");
+        kicker.className = "basket-card-natal-kicker";
+        kicker.textContent = product.tag;
+        body.appendChild(kicker);
+      }
 
       const cardTitle = document.createElement("h3");
       cardTitle.className = "basket-card-title";

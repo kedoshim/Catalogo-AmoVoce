@@ -1,0 +1,1105 @@
+/* ============================================================
+   Amo Você Cestas — Tema Especial de Natal 2026
+   Vibe Manual, Caseira, Papel, Giz e Gingham (Vermelho > Bege > Verde)
+   ============================================================ */
+
+:root {
+  --natal-red: #A51C24;
+  --natal-red-dark: #7C131A;
+  --natal-red-hover: #8C161D;
+  --natal-beige: #F4EAD9;
+  --natal-beige-light: #FAF4EA;
+  --natal-beige-border: #DECBA9;
+  --natal-gold: #D4AF6A;
+  --natal-green: #1E5236;
+  --natal-green-dark: #153D27;
+  --natal-green-soft: #E9F2EC;
+  --natal-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E");
+  --natal-shadow-red: 0 12px 28px rgba(165, 28, 36, 0.28);
+  --natal-shadow-green: 0 12px 28px rgba(30, 82, 54, 0.22);
+}
+
+body.natal-page {
+  background-color: var(--natal-beige-light);
+  background-image: var(--natal-paper-grain);
+  color: var(--color-text-main);
+  display: block;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   Topbar Natalina (Papel bege claro para manter logo nítida)
+   ============================================================ */
+.natal-topbar {
+  top: 0;
+  background: rgba(250, 244, 234, 0.95);
+  border-bottom: 1px dashed rgba(165, 28, 36, 0.28);
+}
+
+.natal-topbar.clear {
+  background: rgba(250, 244, 234, 0.94);
+  border-bottom: 1px dashed rgba(165, 28, 36, 0.25);
+}
+
+.natal-navbar a {
+  color: var(--color-text-main);
+}
+
+.natal-navbar a:hover {
+  color: var(--natal-red) !important;
+}
+
+.natal-navbar a::after {
+  background-color: var(--natal-red) !important;
+}
+
+.natal-nav-catalog-link {
+  padding: 6px 14px !important;
+  border-radius: var(--radius-full);
+  background: var(--natal-beige);
+  color: var(--natal-red) !important;
+  border: 1.5px dashed var(--natal-beige-border);
+}
+
+.natal-nav-catalog-link::after {
+  display: none !important;
+}
+
+.natal-nav-catalog-link:hover {
+  background: var(--natal-red);
+  border-color: var(--natal-red);
+  color: #FFFFFF !important;
+}
+
+/* ============================================================
+   Hero Natalino Editorial (Cartolina Vermelha + Giz/Neve + Estrelinhas 4 pontas)
+   ============================================================ */
+.natal-hero {
+  position: relative;
+  padding: 110px 24px 84px;
+  background-color: #93171E;
+  background-image:
+    var(--natal-paper-grain),
+    radial-gradient(circle at 18% 20%, rgba(250, 244, 234, 0.08), transparent 45%),
+    linear-gradient(155deg, #A51C24 0%, #86141B 58%, #701016 100%);
+  color: var(--natal-beige-light);
+  overflow: hidden;
+}
+
+/* Neve sutil em giz e textura artesanal */
+.natal-hero-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(circle at 9% 14%, rgba(250, 244, 234, 0.65) 1px, transparent 2px),
+    radial-gradient(circle at 23% 44%, rgba(250, 244, 234, 0.45) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 38% 19%, rgba(250, 244, 234, 0.5) 1px, transparent 2px),
+    radial-gradient(circle at 52% 68%, rgba(250, 244, 234, 0.4) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 67% 28%, rgba(250, 244, 234, 0.55) 1px, transparent 2px),
+    radial-gradient(circle at 81% 76%, rgba(250, 244, 234, 0.45) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 92% 35%, rgba(250, 244, 234, 0.5) 1px, transparent 2px),
+    radial-gradient(circle at 14% 78%, rgba(250, 244, 234, 0.38) 1.2px, transparent 2.2px);
+  background-size: 240px 240px;
+}
+
+/* Camada de Estrelinhas de 4 Pontas */
+.natal-hero-lights,
+.natal-bulk-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.natal-twinkle-star {
+  position: absolute;
+  display: block;
+  transform: rotate(var(--star-rotate, 0deg));
+  filter: drop-shadow(0 0 6px rgba(255, 232, 163, 0.85));
+  animation: natal-star-twinkle var(--twinkle-duration, 3.6s) infinite ease-in-out;
+  animation-delay: var(--twinkle-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.natal-twinkle-star svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: #FFF8DC;
+}
+
+@keyframes natal-star-twinkle {
+  0%, 100% {
+    opacity: 0.22;
+    transform: rotate(var(--star-rotate, 0deg)) scale(0.72);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(calc(var(--star-rotate, 0deg) + 8deg)) scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .natal-twinkle-star {
+    animation: none;
+    opacity: 0.72;
+  }
+}
+
+.natal-hero-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 44px;
+}
+
+.natal-hero-copy {
+  text-align: left;
+}
+
+.natal-hero-eyebrow {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  border: 1.5px dashed rgba(250, 244, 234, 0.45);
+  background: rgba(124, 19, 26, 0.35);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: #FFE7B3;
+  margin-bottom: 16px;
+}
+
+.natal-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--natal-beige-light);
+  margin: 0 0 16px;
+  letter-spacing: -0.4px;
+}
+
+.natal-hero-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(250, 244, 234, 0.94);
+  max-width: 540px;
+  margin: 0 0 10px;
+}
+
+.natal-hero-subtitle strong {
+  color: #FFE7B3;
+  font-weight: 700;
+}
+
+.natal-hero-note {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(250, 244, 234, 0.82);
+  margin: 0 0 28px;
+}
+
+.natal-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.natal-cta-cream {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: var(--radius-full);
+  background: var(--natal-beige-light);
+  color: var(--natal-red-dark);
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid var(--natal-beige-border);
+  box-shadow: 0 10px 26px rgba(34, 4, 8, 0.24);
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.natal-cta-cream:hover {
+  background: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(34, 4, 8, 0.32);
+}
+
+.natal-cta-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: var(--radius-full);
+  background: rgba(250, 244, 234, 0.12);
+  color: var(--natal-beige-light);
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px dashed rgba(250, 244, 234, 0.78);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.natal-cta-outline:hover {
+  background: rgba(250, 244, 234, 0.24);
+  border-color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.natal-cta-outline img {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+}
+
+/* Showcase Fotográfico no Hero (moldura papel artesanal, sem chips) */
+.natal-hero-showcase {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 410px;
+  padding: 12px 0;
+}
+
+.natal-showcase-frame {
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 7px solid var(--natal-beige-light);
+  outline: 1.5px dashed rgba(165, 28, 36, 0.25);
+  outline-offset: -4px;
+  box-shadow: 0 22px 45px rgba(34, 4, 8, 0.42);
+  background: var(--natal-beige);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.natal-showcase-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  display: block;
+  border-radius: 0;
+}
+
+.natal-showcase-main {
+  position: relative;
+  z-index: 3;
+  width: 268px;
+  aspect-ratio: 3 / 4;
+}
+
+.natal-showcase-main:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 28px 54px rgba(34, 4, 8, 0.5);
+}
+
+.natal-showcase-left,
+.natal-showcase-right {
+  position: absolute;
+  width: 184px;
+  aspect-ratio: 3 / 4;
+  z-index: 2;
+}
+
+.natal-showcase-left {
+  left: 4%;
+  bottom: 18px;
+  transform: rotate(-7deg);
+}
+
+.natal-showcase-left:hover {
+  transform: rotate(-4deg) translateY(-6px) scale(1.03);
+  z-index: 4;
+}
+
+.natal-showcase-right {
+  right: 4%;
+  top: 22px;
+  transform: rotate(7deg);
+}
+
+.natal-showcase-right:hover {
+  transform: rotate(4deg) translateY(-6px) scale(1.03);
+  z-index: 4;
+}
+
+/* Fita Gingham Vermelho e Branco/Creme (transição artesanal Hero -> Vitrine) */
+.natal-gingham-ribbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  z-index: 3;
+  background-color: #FAF4EA;
+  background-image:
+    linear-gradient(90deg, rgba(165, 28, 36, 0.42) 50%, transparent 50%),
+    linear-gradient(rgba(165, 28, 36, 0.42) 50%, transparent 50%);
+  background-size: 16px 16px;
+  border-bottom: 1px solid rgba(165, 28, 36, 0.22);
+  box-shadow: 0 3px 10px rgba(74, 59, 55, 0.08);
+}
+
+/* ============================================================
+   Vitrine das 4 Cestas de Natal (Papel Bege Artesanal)
+   ============================================================ */
+.natal-vitrine-section {
+  width: 100%;
+  background-color: var(--natal-beige);
+  background-image:
+    var(--natal-paper-grain),
+    radial-gradient(circle at 80% 15%, rgba(255, 253, 249, 0.45), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(165, 28, 36, 0.04), transparent 45%);
+  padding: var(--space-64) 24px;
+  border-bottom: 1.5px dashed var(--natal-beige-border);
+}
+
+.natal-section-header {
+  margin-bottom: var(--space-48);
+}
+
+.natal-section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--natal-green);
+  margin-bottom: var(--space-8);
+}
+
+.natal-section-title {
+  color: var(--color-text-main);
+}
+
+.natal-baskets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-32);
+}
+
+.natal-basket-card {
+  background: #FFFDF9;
+  background-image: var(--natal-paper-grain);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid var(--natal-beige-border);
+  box-shadow: 0 12px 30px rgba(74, 59, 55, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.natal-basket-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.natal-basket-card-featured {
+  border: 2px solid var(--natal-red);
+  box-shadow: 0 16px 38px rgba(165, 28, 36, 0.14), var(--shadow-card);
+}
+
+.natal-basket-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--natal-beige);
+}
+
+.natal-basket-media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.natal-basket-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  display: block;
+  border-radius: 0;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.natal-basket-card:hover .natal-basket-media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.natal-basket-image {
+  transform: scale(1.04);
+}
+
+.natal-basket-body {
+  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* Kicker tipográfico discreto no corpo do card (nunca sobre a foto) */
+.natal-basket-kicker {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--natal-green);
+  margin-bottom: 6px;
+}
+
+.natal-basket-card-featured .natal-basket-kicker {
+  color: var(--natal-red);
+}
+
+.natal-basket-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.natal-basket-tagline {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #52433E;
+  margin: 0 0 var(--space-16);
+}
+
+.natal-basket-items-box {
+  background: var(--natal-beige-light);
+  border: 1.5px dashed var(--natal-beige-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: var(--space-16);
+  flex-grow: 1;
+}
+
+.natal-basket-items-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--natal-red);
+  margin-bottom: 8px;
+}
+
+.natal-basket-items-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.natal-basket-items-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  color: var(--color-text-main);
+}
+
+.natal-basket-items-list li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--natal-red);
+}
+
+.natal-basket-items-more {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.natal-items-more-link {
+  color: var(--natal-red);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.natal-items-more-link:hover {
+  color: var(--natal-red-dark);
+}
+
+.natal-basket-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 12px;
+  margin-bottom: var(--space-16);
+  border-top: 1px dashed var(--natal-beige-border);
+}
+
+.natal-basket-price {
+  font-family: var(--font-sans);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--natal-red);
+}
+
+.natal-basket-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.natal-btn-whatsapp-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: var(--radius-full);
+  background-color: var(--natal-red);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(165, 28, 36, 0.25);
+  transition: all 0.25s ease;
+}
+
+.natal-btn-whatsapp-card:hover {
+  background-color: var(--natal-red-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(165, 28, 36, 0.35);
+}
+
+.natal-btn-whatsapp-card img {
+  width: 19px;
+  height: 19px;
+  filter: brightness(0) invert(1);
+}
+
+.natal-btn-details-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 11px 18px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--natal-green);
+  border: 1.5px solid rgba(30, 82, 54, 0.38);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.natal-btn-details-link:hover {
+  background: var(--natal-green);
+  border-color: var(--natal-green);
+  color: #FFFFFF;
+}
+
+/* ============================================================
+   Bloco: Encomendas em Quantidade (Verde Pinheiro compacto e sem chip)
+   ============================================================ */
+.natal-bulk-section {
+  width: 90vw;
+  max-width: 1180px;
+  margin: var(--space-48) auto 0;
+}
+
+.natal-bulk-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--natal-green);
+  background-image:
+    var(--natal-paper-grain),
+    linear-gradient(135deg, var(--natal-green) 0%, var(--natal-green-dark) 100%);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  box-shadow: var(--natal-shadow-green);
+}
+
+.natal-bulk-card::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 18px;
+  border: 1.5px dashed rgba(250, 244, 234, 0.32);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.natal-bulk-content,
+.natal-bulk-cta {
+  position: relative;
+  z-index: 2;
+}
+
+.natal-bulk-content {
+  max-width: 640px;
+}
+
+.natal-bulk-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  font-weight: 600;
+  color: #FFFFFF;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.natal-bulk-desc {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+}
+
+.natal-bulk-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: var(--radius-full);
+  background: var(--natal-beige-light);
+  color: var(--natal-green-dark);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid var(--natal-beige-border);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.natal-bulk-cta:hover {
+  background: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.natal-bulk-cta img {
+  width: 20px;
+  height: 20px;
+}
+
+/* ============================================================
+   Adicionais Recomendados para o Natal (Gingham Trim + Horizontal Compacto)
+   ============================================================ */
+.natal-extras-section {
+  position: relative;
+  overflow: hidden;
+  width: 90vw;
+  max-width: 1180px;
+  margin: var(--space-48) auto;
+  padding: 54px var(--space-32) var(--space-48);
+  background: #FFFDF9;
+  background-image: var(--natal-paper-grain);
+  border-radius: 8px 8px var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1.5px solid var(--natal-beige-border);
+}
+
+.natal-extras-section::before,
+.natal-bridge-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-color: #FAF4EA;
+  background-image:
+    linear-gradient(90deg, rgba(165, 28, 36, 0.36) 50%, transparent 50%),
+    linear-gradient(rgba(165, 28, 36, 0.36) 50%, transparent 50%);
+  background-size: 14px 14px;
+  border-bottom: 1px dashed rgba(165, 28, 36, 0.25);
+}
+
+.natal-extras-section .title-header {
+  text-align: center;
+  margin-bottom: var(--space-32);
+}
+
+.natal-extras-section h2.title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin: 0 0 var(--space-8);
+  text-align: center;
+}
+
+.natal-extras-section .subtitle {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.natal-extras-grid {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+
+/* Card horizontal compacto com override seguro contra base.css */
+.natal-extra-card {
+  max-width: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 20px;
+  background: var(--natal-beige-light);
+  border: 1.5px dashed var(--natal-beige-border);
+  border-radius: var(--radius-md);
+}
+
+.natal-extra-card:hover {
+  border-color: var(--natal-red);
+}
+
+.natal-extra-card img {
+  width: 148px;
+  height: 148px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.natal-extra-card .item-name {
+  padding-top: 0;
+  gap: 8px;
+  min-width: 0;
+}
+
+.natal-extra-card h3.title {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.natal-extra-card .extra-desc {
+  margin: 0;
+}
+
+.natal-extra-card .price {
+  color: var(--natal-red);
+  margin-top: 6px;
+}
+
+.natal-extra-availability {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.natal-extra-all {
+  background: var(--natal-green-soft);
+  color: var(--natal-green);
+  border: 1px solid rgba(30, 82, 54, 0.25);
+}
+
+.natal-extra-mdf {
+  background: #FDEEEF;
+  color: var(--natal-red);
+  border: 1px solid rgba(165, 28, 36, 0.25);
+}
+
+.natal-extras-footnote {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: var(--space-24) 0 0;
+}
+
+/* ============================================================
+   Ponte para o Catálogo Tradicional + Instruções
+   ============================================================ */
+.natal-catalog-bridge {
+  width: 90vw;
+  max-width: 1180px;
+  margin: 0 auto var(--space-48);
+}
+
+.natal-bridge-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--natal-beige);
+  background-image:
+    var(--natal-paper-grain),
+    linear-gradient(135deg, var(--natal-beige) 0%, #EFE2CD 100%);
+  border: 1.5px solid var(--natal-beige-border);
+  border-radius: 8px 8px var(--radius-lg) var(--radius-lg);
+  padding: 40px var(--space-32) var(--space-32);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  box-shadow: var(--shadow-sm);
+}
+
+.natal-bridge-text {
+  max-width: 680px;
+}
+
+.natal-bridge-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--natal-red);
+  margin-bottom: 8px;
+}
+
+.natal-bridge-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin: 0 0 8px;
+}
+
+.natal-bridge-desc {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.natal-bridge-cta {
+  flex-shrink: 0;
+}
+
+.natal-btn-red {
+  background-color: var(--natal-red) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--natal-shadow-red);
+}
+
+.natal-btn-red:hover {
+  background-color: var(--natal-red-hover) !important;
+  box-shadow: 0 16px 36px rgba(165, 28, 36, 0.38);
+}
+
+/* Instruções e WhatsApp Flutuante (Vermelho > Bege > Verde) */
+.natal-instructions {
+  background: #FFFDF9;
+  background-image: var(--natal-paper-grain);
+  border-color: var(--natal-beige-border);
+}
+
+.natal-instructions .step-card {
+  background: var(--natal-beige-light);
+  border: 1.5px dashed rgba(222, 203, 169, 0.9);
+}
+
+.natal-instructions .step-number,
+.natal-instructions .logistics-label {
+  color: var(--natal-red);
+}
+
+.natal-instructions .instructions-logistics {
+  background: linear-gradient(135deg, rgba(244, 234, 217, 0.72), rgba(250, 244, 234, 0.9));
+  border: 1.5px dashed var(--natal-beige-border);
+}
+
+.natal-whatsapp-float {
+  background: var(--natal-red);
+  border: 1.5px solid rgba(250, 244, 234, 0.45);
+  box-shadow: var(--natal-shadow-red);
+}
+
+.natal-whatsapp-float:hover {
+  background: var(--natal-red-hover);
+  box-shadow: 0 16px 36px rgba(165, 28, 36, 0.45);
+}
+
+/* ============================================================
+   Responsividade
+   ============================================================ */
+@media (max-width: 960px) {
+  .natal-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .natal-hero-copy {
+    text-align: center;
+  }
+
+  .natal-hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .natal-hero-actions {
+    justify-content: center;
+  }
+
+  .natal-hero-showcase {
+    min-height: 320px;
+  }
+
+  .natal-showcase-main {
+    width: 210px;
+  }
+
+  .natal-showcase-left,
+  .natal-showcase-right {
+    width: 146px;
+  }
+
+  .natal-extras-grid {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+
+  .natal-bulk-card,
+  .natal-bridge-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .natal-bulk-cta,
+  .natal-bridge-cta {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  #navbar.natal-navbar {
+    gap: 10px !important;
+  }
+
+  #navbar.natal-navbar a {
+    font-size: 0.78rem !important;
+  }
+
+  #navbar.natal-navbar a:not(.natal-nav-catalog-link) {
+    display: none;
+  }
+
+  .natal-hero {
+    padding: 96px 16px 64px;
+  }
+
+  .natal-vitrine-section {
+    padding: var(--space-48) 16px;
+  }
+
+  .natal-baskets-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-24);
+  }
+
+  .natal-bulk-section,
+  .natal-extras-section,
+  .natal-catalog-bridge {
+    width: 92vw;
+  }
+
+  .natal-bulk-card {
+    padding: var(--space-24) var(--space-16);
+  }
+
+  .natal-extras-section,
+  .natal-bridge-card {
+    padding: 32px var(--space-16) var(--space-24);
+  }
+}
+
+@media (max-width: 640px) {
+  .natal-hero-showcase {
+    min-height: 256px;
+  }
+
+  .natal-showcase-main {
+    width: 162px;
+    border-width: 5px;
+  }
+
+  .natal-showcase-left,
+  .natal-showcase-right {
+    width: 116px;
+    border-width: 5px;
+  }
+
+  .natal-showcase-left {
+    left: 6%;
+    bottom: 10px;
+  }
+
+  .natal-showcase-right {
+    right: 6%;
+    top: 12px;
+  }
+
+  .natal-extra-card {
+    grid-template-columns: 1fr;
+  }
+
+  .natal-extra-card img {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+  }
+}

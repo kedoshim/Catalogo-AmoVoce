@@ -6,27 +6,40 @@
  * basta atualizar as propriedades deste objeto.
  */
 export const activeCampaign = {
-  enabled: false,
-  id: "campanha-sazonal",
-  name: "Campanha Sazonal",
-  dates: "",
+  enabled: true,
+  id: "natal-2026",
+  name: "Natal",
+  theme: "natal",
+  dates: "Edição Limitada",
+  landingPageUrl: "natal.html",
+
+  // Pílula acima do título principal do catálogo (desativada para evitar repetição)
+  heroPill: {
+    enabled: false
+  },
 
   // Banner no topo da página
   topBanner: {
-    enabled: false,
-    badge: "Edição Especial",
-    text: "",
-    ctaText: "Ver Cesta Especial",
-    targetCardId: ""
+    enabled: true,
+    badge: "Natal 2026",
+    text: "Cestas especiais a partir de R$ 49,90",
+    ctaText: "Ver Especial",
+    ctaUrl: "natal.html",
+    targetCardId: "cat-natal"
   },
 
   // Destaque visual na barra de atalhos rápidos (Category Nav)
   categoryNavHighlight: {
-    categorySlug: "",
-    badgeText: "",
-    chipText: ""
+    categorySlug: "natal",
+    badgeText: "Especial 🎄",
+    chipText: "🎄 Especial de Natal"
   },
 
   // IDs dos produtos sazonais vinculados
-  seasonalProductIds: []
+  seasonalProductIds: [
+    "vila-encantada",
+    "doce-lembranca",
+    "abraco-de-natal",
+    "encanto-de-natal"
+  ]
 };

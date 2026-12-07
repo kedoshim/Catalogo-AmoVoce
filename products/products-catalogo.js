@@ -574,6 +574,162 @@ export const products = [
       "img/catalogo/amoPetiscos/5.jpg",
       "img/catalogo/amoPetiscos/6.jpg"
     ]
+  },
+  {
+    id: "vila-encantada",
+    title: "Vila Encantada",
+    category: "natal",
+    categoryName: "Especial de Natal",
+    price: "49,90",
+    tag: "Lembrança Especial",
+    secondaryTag: "Natal 🎄",
+    tagline: "Charme e magia natalina com Ferrero Rocher, brownie e casinha do Papai Noel.",
+    description: "Um presente cheio de charme e magia para tornar o Natal ainda mais especial! Uma combinação deliciosa de sabores e detalhes natalinos, perfeita para surpreender e despertar o encanto dessa época tão especial.",
+    signaturePhrase: "🎄 Detalhes natalinos preparados à mão com o carinho artesanal exclusivo da Amo Você Cestas.",
+    items: [
+      { text: "Drip Coffee" },
+      { text: "Dois chocolates Ferrero Rocher com delicados enfeites natalinos de Papai Noel e rena" },
+      { text: "Brownie recheado com chocolate branco" },
+      { text: "Casinha do Papai Noel" }
+    ],
+    highlights: [
+      "Casinha temática do Papai Noel cheia de charme",
+      "2 chocolates Ferrero Rocher com enfeites de Papai Noel e rena",
+      "Brownie artesanal recheado com chocolate branco",
+      "Drip Coffee especial de Natal"
+    ],
+    occasions: [
+      { label: "Amigo Oculto e Confraternizações" },
+      { label: "Lembrança para Professores e Colegas" },
+      { label: "Presente Afetuoso de Natal" }
+    ],
+    targetAudience: [
+      "Quem busca uma lembrança natalina encantadora, caprichada e acessível",
+      "Empresas, equipes, professores e amigos ocultos de fim de ano"
+    ],
+    allowedExtras: ["foto-polaroid"],
+    images: [
+      "img/natal-26/vila.jpeg"
+    ]
+  },
+  {
+    id: "doce-lembranca",
+    title: "Doce Lembrança",
+    category: "natal",
+    categoryName: "Especial de Natal",
+    price: "79,90",
+    tag: "Com Caneca Natalina ☕",
+    secondaryTag: "Natal 🎄",
+    tagline: "Aconchego em forma de presente: caneca temática, cappuccino e delícias natalinas.",
+    description: "Um presente delicado e cheio de charme para tornar o Natal ainda mais especial! Uma combinação deliciosa, com detalhes que traduzem o encanto do Natal — perfeita para presentear e proporcionar um momento especial de aconchego e carinho.",
+    signaturePhrase: "☕ Acompanha caneca temática decorada e acabamento natalino feito à mão pela Amo Você Cestas.",
+    items: [
+      { text: "Caneca decorada com tema natalino" },
+      { text: "Colherzinha" },
+      { text: "Biscoito gravatinha" },
+      { text: "Cappuccino" },
+      { text: "Biscoito de chocolate natalino" },
+      { text: "Chocolate Ferrero Rocher" },
+      { text: "Decorações de Natal" }
+    ],
+    highlights: [
+      "Caneca temática natalina com colherzinha para guardar de lembrança",
+      "Cappuccino cremoso acompanhado de biscoitos artesanais natalinos",
+      "Chocolate Ferrero Rocher e decorações festivas"
+    ],
+    occasions: [
+      { label: "Presente de Natal Especial" },
+      { label: "Amigo Oculto Caprichado" },
+      { label: "Mimo para Familiares e Amigos" }
+    ],
+    targetAudience: [
+      "Quem ama presentes úteis que ficam como lembrança, como a caneca natalina",
+      "Apreciadores de cappuccino, biscoitinhos e momentos de aconchego"
+    ],
+    allowedExtras: ["foto-polaroid"],
+    images: [
+      "img/natal-26/lembranca.jpeg"
+    ]
+  },
+  {
+    id: "abraco-de-natal",
+    title: "Abraço de Natal",
+    category: "natal",
+    categoryName: "Especial de Natal",
+    price: "79,90",
+    tag: "Em Caixa MDF 🎁",
+    secondaryTag: "Natal 🎄",
+    tagline: "Caixinha MDF reutilizável com brownie, árvore de biscoitos e chocolate cremoso.",
+    description: "Uma combinação especial de sabores e delicadeza para tornar o Natal ainda mais doce! Um presente cheio de charme e carinho, perfeito para surpreender e adoçar o Natal de alguém especial.",
+    signaturePhrase: "🎁 Montada em caixinha branca em MDF reutilizável com laço e acabamento artesanal Amo Você Cestas.",
+    items: [
+      { text: "Caixinha branca em MDF" },
+      { text: "Chocolate em pó cremoso" },
+      { text: "Árvore de Natal decorativa com biscoito gravatinha e biscoito natalino de chocolate" },
+      { text: "Brownie recheado com chocolate branco" },
+      { text: "Detalhes natalinos" }
+    ],
+    highlights: [
+      "Caixinha branca em MDF reutilizável com fita temática de Feliz Natal",
+      "Árvore de Natal decorativa com biscoito gravatinha e biscoito de chocolate",
+      "Brownie recheado com chocolate branco e chocolate em pó cremoso"
+    ],
+    occasions: [
+      { label: "Presente de Natal com Caixa MDF" },
+      { label: "Amigo Oculto e Familiares" },
+      { label: "Surpresa Doce de Fim de Ano" }
+    ],
+    targetAudience: [
+      "Quem busca uma apresentação em caixa MDF reutilizável com visual super festivo",
+      "Apaixonados por brownie, chocolate cremoso e biscoitos artesanais"
+    ],
+    allowedExtras: ["foto-polaroid", "nome-escrito"],
+    images: [
+      "img/natal-26/abraco.jpeg"
+    ]
+  },
+  {
+    id: "encanto-de-natal",
+    title: "Encanto de Natal",
+    category: "natal",
+    categoryName: "Especial de Natal",
+    price: "159,90",
+    tag: "Mais Completa ⭐",
+    secondaryTag: "Edição Limitada",
+    tagline: "A experiência natalina completa: caixa MDF, caneca, mini panetone, brownie e Ferrero.",
+    description: "Uma composição especial para tornar o Natal ainda mais delicioso e encantador! Um presente cheio de charme, sabores especiais e detalhes que traduzem toda a magia do Natal.",
+    signaturePhrase: "⭐ Nossa composição natalina mais completa, com acabamento artesanal exclusivo Amo Você Cestas.",
+    items: [
+      { text: "Caixa branca em MDF" },
+      { text: "Drip Coffee" },
+      { text: "Brownie recheado com chocolate branco, em caixinha temática de Natal" },
+      { text: "Mini panetone" },
+      { text: "Árvore de Natal decorativa com biscoito gravatinha e biscoito de chocolate em formato natalino" },
+      { text: "Caneca com decoração natalina" },
+      { text: "Colherzinha" },
+      { text: "2 bombons Ferrero Rocher" },
+      { text: "Cappuccino" },
+      { text: "Decoração natalina" }
+    ],
+    highlights: [
+      "Caixa branca em MDF com caneca natalina decorada e colherzinha",
+      "Mini panetone artesanal e brownie recheado em caixinha temática",
+      "Drip Coffee, cappuccino, 2 bombons Ferrero Rocher e árvore de biscoitos"
+    ],
+    occasions: [
+      { label: "Presente Principal de Natal" },
+      { label: "Pais, Casais e Sogros" },
+      { label: "Clientes VIP e Homenagens Especiais" }
+    ],
+    targetAudience: [
+      "Quem quer impressionar com o presente natalino mais completo e memorável",
+      "Presentear pessoas muito especiais com itens duráveis e sabores inesquecíveis"
+    ],
+    allowedExtras: ["foto-polaroid", "nome-escrito"],
+    images: [
+      "img/natal-26/encanto_1.jpeg",
+      "img/natal-26/encanto_2.jpeg"
+    ]
   }
 ];
 
@@ -623,7 +779,7 @@ export const extras = [
     title: "Nome escrito",
     price: "10,00",
     unit: "",
-    image: "img/extras/nome.png",
+    image: "img/extras/nome.jpg",
     description: "Nada mais pessoal do que ver o próprio nome ali, feito especialmente pra quem recebe. É o detalhe que transforma \"uma cesta\" em \"a cesta dela/dele\"."
   }
 ];

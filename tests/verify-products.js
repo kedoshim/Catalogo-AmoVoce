@@ -13,13 +13,17 @@ const expectedSlugs = [
   "amo-momentos",
   "amo-celebrar",
   "bela-infancia",
-  "amo-petiscos"
+  "amo-petiscos",
+  "vila-encantada",
+  "doce-lembranca",
+  "abraco-de-natal",
+  "encanto-de-natal"
 ];
 
 console.log("Iniciando validação de produtos...");
 
-if (products.length !== 11) {
-  throw new Error(`Esperado 11 produtos, encontrado ${products.length}`);
+if (products.length !== 15) {
+  throw new Error(`Esperado 15 produtos, encontrado ${products.length}`);
 }
 
 const seenSlugs = new Set();
@@ -61,4 +65,18 @@ for (const slug of expectedSlugs) {
   }
 }
 
-console.log("✓ Todos os 11 produtos foram validados com sucesso!");
+const byId = Object.fromEntries(products.map((p) => [p.id, p]));
+for (const restrictedId of ["vila-encantada", "doce-lembranca"]) {
+  const actual = JSON.stringify(byId[restrictedId].allowedExtras);
+  if (actual !== JSON.stringify(["foto-polaroid"])) {
+    throw new Error(`Produto ${restrictedId} deve ter allowedExtras exatamente ["foto-polaroid"], encontrado: ${actual}`);
+  }
+}
+for (const allowedId of ["abraco-de-natal", "encanto-de-natal"]) {
+  const actual = JSON.stringify(byId[allowedId].allowedExtras);
+  if (actual !== JSON.stringify(["foto-polaroid", "nome-escrito"])) {
+    throw new Error(`Produto ${allowedId} deve ter allowedExtras exatamente ["foto-polaroid", "nome-escrito"], encontrado: ${actual}`);
+  }
+}
+
+console.log("✓ Todos os 15 produtos foram validados com sucesso!");

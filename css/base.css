@@ -36,6 +36,10 @@ img {
     border-radius: 10px;
 }
 
+img[src*="whatsapp.svg"] {
+    border-radius: 0;
+}
+
 /* Título principal */
 #main-title {
     color: #000000;

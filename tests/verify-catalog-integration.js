@@ -8,12 +8,13 @@ let errors = [];
 let warnings = [];
 
 // 1. Validar Total de Produtos
-if (products.length !== 11) {
-  errors.push(`Esperava 11 produtos, mas encontrou ${products.length}`);
+if (products.length !== 15) {
+  errors.push(`Esperava 15 produtos, mas encontrou ${products.length}`);
 }
 
 // 2. Categorias Válidas
 const validCategories = new Set([
+  "natal",
   "cafe-da-manha",
   "bem-estar",
   "doces-e-carinho",
@@ -92,6 +93,7 @@ const checkFile = (filePath) => {
 };
 
 const indexHtml = checkFile("index.html");
+const natalHtml = checkFile("natal.html");
 const cestaHtml = checkFile("cesta.html");
 const campaignConfig = checkFile("js/campaign.config.js");
 
@@ -110,6 +112,18 @@ if (cestaHtml) {
   if (!cestaHtml.includes("id=\"product-detail-root\"")) errors.push("cesta.html não possui container #product-detail-root");
   if (!cestaHtml.includes("cta-float-whatsapp")) errors.push("cesta.html não possui botão flutuante de WhatsApp");
   if (!cestaHtml.includes("image-lightbox")) errors.push("cesta.html não possui modal de lightbox");
+}
+
+if (natalHtml) {
+  if (!natalHtml.includes("css/natal-26-theme.css")) errors.push("natal.html não referencia css/natal-26-theme.css");
+  if (!natalHtml.includes("js/main-natal-26.js")) errors.push("natal.html não referencia js/main-natal-26.js");
+  if (!natalHtml.includes("id=\"vitrine-natal\"")) errors.push("natal.html não possui container #vitrine-natal");
+  if (!natalHtml.includes("https://kedoshim.github.io/Catalogo-AmoVoce/img/natal-26/encanto_1.jpeg")) {
+    errors.push("natal.html não possui og:image absoluto para prévia de compartilhamento");
+  }
+  if (!natalHtml.includes("Foto Polaroid") || !natalHtml.includes("Nome escrito")) {
+    errors.push("natal.html não exibe os adicionais recomendados ('Foto Polaroid' e 'Nome escrito')");
+  }
 }
 
 // Relatório Final
