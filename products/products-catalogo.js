@@ -583,18 +583,18 @@ export const products = [
     price: "49,90",
     tag: "Lembrança Especial",
     secondaryTag: "Natal 🎄",
-    tagline: "Charme e magia natalina com Ferrero Rocher, brownie e casinha do Papai Noel.",
-    description: "Um presente cheio de charme e magia para tornar o Natal ainda mais especial! Uma combinação deliciosa de sabores e detalhes natalinos, perfeita para surpreender e despertar o encanto dessa época tão especial.",
+    tagline: "Um presente cheio de charme e magia natalina, com delícias especiais e uma encantadora casinha do Papai Noel.",
+    description: "Uma combinação deliciosa de sabores e detalhes natalinos, perfeita para surpreender e despertar o encanto dessa época tão especial!",
     signaturePhrase: "🎄 Detalhes natalinos preparados à mão com o carinho artesanal exclusivo da Amo Você Cestas.",
     items: [
       { text: "Drip Coffee" },
-      { text: "Dois chocolates Ferrero Rocher com delicados enfeites natalinos de Papai Noel e rena" },
+      { text: "2 bombons Ferrero Rocher com delicados enfeites natalinos de Papai Noel e rena" },
       { text: "Brownie recheado com chocolate branco" },
       { text: "Casinha do Papai Noel" }
     ],
     highlights: [
       "Casinha temática do Papai Noel cheia de charme",
-      "2 chocolates Ferrero Rocher com enfeites de Papai Noel e rena",
+      "2 bombons Ferrero Rocher com enfeites de Papai Noel e rena",
       "Brownie artesanal recheado com chocolate branco",
       "Drip Coffee especial de Natal"
     ],
@@ -628,12 +628,12 @@ export const products = [
       { text: "Colherzinha" },
       { text: "Biscoito gravatinha" },
       { text: "Cappuccino" },
-      { text: "Biscoito de chocolate natalino" },
+      { text: "Biscoito de chocolate em formato natalino" },
       { text: "Chocolate Ferrero Rocher" },
       { text: "Decorações de Natal" }
     ],
     highlights: [
-      "Caneca temática natalina com colherzinha para guardar de lembrança",
+      "Caneca natalina de ursinho com detalhes de coração na alça e no interior + colherzinha",
       "Cappuccino cremoso acompanhado de biscoitos artesanais natalinos",
       "Chocolate Ferrero Rocher e decorações festivas"
     ],
@@ -648,7 +648,8 @@ export const products = [
     ],
     allowedExtras: ["foto-polaroid"],
     images: [
-      "img/natal-26/lembranca.jpeg"
+      "img/natal-26/lembranca.jpeg",
+      "img/natal-26/detalhes_caneca.jpeg"
     ]
   },
   {
@@ -664,15 +665,15 @@ export const products = [
     signaturePhrase: "🎁 Montada em caixinha branca em MDF reutilizável com laço e acabamento artesanal Amo Você Cestas.",
     items: [
       { text: "Caixinha branca em MDF" },
-      { text: "Chocolate em pó cremoso" },
-      { text: "Árvore de Natal decorativa com biscoito gravatinha e biscoito natalino de chocolate" },
+      { text: "Chocolate cremoso para preparo" },
+      { text: "Árvore de Natal decorativa com biscoito gravatinha e biscoito de chocolate em formato natalino" },
       { text: "Brownie recheado com chocolate branco" },
       { text: "Detalhes natalinos" }
     ],
     highlights: [
       "Caixinha branca em MDF reutilizável com fita temática de Feliz Natal",
-      "Árvore de Natal decorativa com biscoito gravatinha e biscoito de chocolate",
-      "Brownie recheado com chocolate branco e chocolate em pó cremoso"
+      "Árvore de Natal decorativa com biscoito gravatinha e biscoito de chocolate em formato natalino",
+      "Brownie recheado com chocolate branco e chocolate cremoso para preparo"
     ],
     occasions: [
       { label: "Presente de Natal com Caixa MDF" },

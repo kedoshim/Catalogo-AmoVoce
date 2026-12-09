@@ -180,6 +180,27 @@ body img {
   object-position: center 62%;
 }
 
+.main-photo-wrapper.has-landscape-photo {
+  aspect-ratio: 3 / 2;
+  background: #FFFDF9;
+}
+
+.main-photo.is-landscape-photo,
+.main-photo.natal-detail-photo.is-landscape-photo {
+  object-fit: contain;
+  object-position: center;
+}
+
+.thumbnail-btn.thumbnail-btn-landscape {
+  flex: 0 0 112px;
+}
+
+.thumbnail-btn img.is-landscape-thumb,
+.thumbnail-btn img.natal-detail-photo.is-landscape-thumb {
+  object-fit: cover;
+  object-position: center;
+}
+
 .main-photo-wrapper:hover .main-photo {
   transform: scale(1.02);
 }
@@ -951,10 +972,20 @@ body img {
     box-sizing: border-box;
   }
 
+  .main-photo-wrapper.has-landscape-photo {
+    aspect-ratio: 3 / 2;
+  }
+
   .main-photo {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .main-photo.is-landscape-photo,
+  .main-photo.natal-detail-photo.is-landscape-photo {
+    object-fit: contain;
+    object-position: center;
   }
 
   .detail-info-col {

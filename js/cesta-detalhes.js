@@ -99,10 +99,21 @@ document.addEventListener("DOMContentLoaded", () => {
   mainWrapper.className = "main-photo-wrapper";
   mainWrapper.setAttribute("title", "Clique para ampliar a foto");
 
+  const syncMainPhotoOrientation = () => {
+    if (!mainImg.naturalWidth || !mainImg.naturalHeight) return;
+    const isLandscape = mainImg.naturalWidth > mainImg.naturalHeight;
+    mainImg.classList.toggle("is-landscape-photo", isLandscape);
+    mainWrapper.classList.toggle("has-landscape-photo", isLandscape);
+  };
+
   const mainImg = document.createElement("img");
   mainImg.className = `main-photo${product.category === "natal" ? " natal-detail-photo" : ""}`;
   mainImg.alt = product.title;
+  mainImg.addEventListener("load", syncMainPhotoOrientation);
   setImageWithFallback(mainImg, product.images[0]);
+  if (mainImg.complete && mainImg.naturalWidth > 0) {
+    syncMainPhotoOrientation();
+  }
 
   const zoomHint = document.createElement("div");
   zoomHint.className = "zoom-hint";
@@ -127,7 +138,19 @@ document.addEventListener("DOMContentLoaded", () => {
       if (product.category === "natal") {
         thumbImg.className = "natal-detail-photo";
       }
+
+      const syncThumbOrientation = () => {
+        if (!thumbImg.naturalWidth || !thumbImg.naturalHeight) return;
+        const isLandscape = thumbImg.naturalWidth > thumbImg.naturalHeight;
+        thumbBtn.classList.toggle("thumbnail-btn-landscape", isLandscape);
+        thumbImg.classList.toggle("is-landscape-thumb", isLandscape);
+      };
+
+      thumbImg.addEventListener("load", syncThumbOrientation);
       setImageWithFallback(thumbImg, imgSrc);
+      if (thumbImg.complete && thumbImg.naturalWidth > 0) {
+        syncThumbOrientation();
+      }
       thumbImg.alt = `Miniatura ${index + 1}`;
 
       thumbBtn.appendChild(thumbImg);
@@ -137,6 +160,9 @@ document.addEventListener("DOMContentLoaded", () => {
         mainImg.style.opacity = "0.4";
         setTimeout(() => {
           setImageWithFallback(mainImg, imgSrc);
+          if (mainImg.complete && mainImg.naturalWidth > 0) {
+            syncMainPhotoOrientation();
+          }
           mainImg.style.opacity = "1";
         }, 150);
 
