@@ -14,9 +14,14 @@
   --natal-green: #1E5236;
   --natal-green-dark: #153D27;
   --natal-green-soft: #E9F2EC;
+  --natal-mobile-nav-height: 0px;
   --natal-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E");
   --natal-shadow-red: 0 12px 28px rgba(165, 28, 36, 0.28);
   --natal-shadow-green: 0 12px 28px rgba(30, 82, 54, 0.22);
+}
+
+html:has(body.natal-page) {
+  scroll-padding-top: calc(var(--topbar-height, 62px) + var(--natal-mobile-nav-height, 0px) + 16px);
 }
 
 body.natal-page {
@@ -24,7 +29,80 @@ body.natal-page {
   background-image: var(--natal-paper-grain);
   color: var(--color-text-main);
   display: block;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.natal-page :is(a, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--natal-red);
+  outline-offset: 3px;
+}
+
+.natal-hero :is(a, button):focus-visible,
+.natal-bulk-card :is(a, button):focus-visible {
+  outline: 3px solid #FFE7B3;
+  outline-offset: 3px;
+}
+
+.natal-page .skip-link {
+  background-color: var(--natal-red);
+}
+
+.natal-page .footer-social-link {
+  color: var(--natal-red);
+}
+
+/* Barra de atalhos rápidos mobile (exibida apenas <= 768px) */
+.natal-mobile-nav-wrapper {
+  display: none;
+}
+
+.natal-mobile-nav {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.natal-mobile-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.natal-mobile-nav-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  background: #FFFDF9;
+  border: 1.5px dashed var(--natal-beige-border);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.natal-mobile-nav-chip:hover,
+.natal-mobile-nav-chip.is-active {
+  background: var(--natal-red);
+  border-color: var(--natal-red);
+  color: #FFFFFF;
+}
+
+#navbar.natal-navbar a.is-active {
+  color: var(--natal-red);
+}
+
+#navbar.natal-navbar a.is-active::after {
+  transform: scaleX(1);
 }
 
 /* ============================================================
@@ -34,6 +112,10 @@ body.natal-page {
   top: 0;
   background: rgba(250, 244, 234, 0.95);
   border-bottom: 1px dashed rgba(165, 28, 36, 0.28);
+}
+
+.natal-topbar.hidden {
+  transform: translateY(-100%);
 }
 
 .natal-topbar.clear {
@@ -144,6 +226,18 @@ body.natal-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .natal-twinkle-star {
     animation: none;
     opacity: 0.72;
@@ -265,9 +359,13 @@ body.natal-page {
   transform: translateY(-2px);
 }
 
+.natal-cta-outline .whatsapp-icon,
 .natal-cta-outline img {
   width: 20px;
   height: 20px;
+}
+
+.natal-cta-outline img {
   filter: brightness(0) invert(1);
 }
 
@@ -293,6 +391,7 @@ body.natal-page {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
 
+.natal-showcase-frame picture,
 .natal-showcase-frame img {
   width: 100%;
   height: 100%;
@@ -429,7 +528,14 @@ body.natal-page {
   background-color: var(--natal-beige);
 }
 
-.natal-basket-media-link {
+.natal-basket-card.card-returned {
+  outline: 3px solid var(--natal-red);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(165, 28, 36, 0.16), var(--shadow-hover);
+}
+
+.natal-basket-media-link,
+.natal-basket-media-link picture {
   display: block;
   width: 100%;
   height: 100%;
@@ -446,14 +552,7 @@ body.natal-page {
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.natal-basket-card:hover .natal-basket-media-link {
-  display: block;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-}
-
-.natal-basket-image {
+.natal-basket-card:hover .natal-basket-image {
   transform: scale(1.04);
 }
 
@@ -607,9 +706,13 @@ body.natal-page {
   box-shadow: 0 10px 24px rgba(165, 28, 36, 0.35);
 }
 
+.natal-btn-whatsapp-card .whatsapp-icon,
 .natal-btn-whatsapp-card img {
   width: 19px;
   height: 19px;
+}
+
+.natal-btn-whatsapp-card img {
   filter: brightness(0) invert(1);
 }
 
@@ -723,6 +826,7 @@ body.natal-page {
   transform: translateY(-2px);
 }
 
+.natal-bulk-cta .whatsapp-icon,
 .natal-bulk-cta img {
   width: 20px;
   height: 20px;
@@ -807,6 +911,7 @@ body.natal-page {
   border-color: var(--natal-red);
 }
 
+.natal-extra-card picture,
 .natal-extra-card img {
   width: 148px;
   height: 148px;
@@ -863,10 +968,18 @@ body.natal-page {
 }
 
 .natal-extras-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   text-align: center;
   font-size: 0.9rem;
   color: var(--color-text-muted);
   margin: var(--space-24) 0 0;
+}
+
+.natal-extras-footnote .ui-icon {
+  color: var(--natal-red);
 }
 
 /* ============================================================
@@ -967,6 +1080,12 @@ body.natal-page {
   box-shadow: var(--natal-shadow-red);
 }
 
+.natal-whatsapp-float.is-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+}
+
 .natal-whatsapp-float:hover {
   background: var(--natal-red-hover);
   box-shadow: 0 16px 36px rgba(165, 28, 36, 0.45);
@@ -1038,6 +1157,26 @@ body.natal-page {
     display: none;
   }
 
+  .natal-nav-catalog-link {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px !important;
+  }
+
+  .natal-mobile-nav-wrapper {
+    display: block;
+    position: sticky;
+    top: var(--active-topbar-offset, 48px);
+    z-index: 900;
+    background: rgba(250, 244, 234, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px dashed rgba(165, 28, 36, 0.25);
+    padding: 8px 0;
+    transition: top 0.3s ease;
+  }
+
   .natal-hero {
     padding: 96px 16px 64px;
   }
@@ -1097,6 +1236,7 @@ body.natal-page {
     grid-template-columns: 1fr;
   }
 
+  .natal-extra-card picture,
   .natal-extra-card img {
     width: 100%;
     height: auto;

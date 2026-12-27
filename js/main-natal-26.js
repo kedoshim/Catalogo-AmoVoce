@@ -1,50 +1,154 @@
-import { products } from "../products/products-catalogo.js";
+import { products, extras } from "../products/products-catalogo.js";
+import { icon } from "./icons.js";
+import { createPictureElement, buildWhatsAppUrl } from "./media.js";
 
-const WHATSAPP_PHONE = "5532991162238";
+const NATAL_RETURN_KEY = "amo_natal_return";
 
-function setImageWithFallback(img, src) {
-  img.src = src;
-  img.onerror = function () {
-    img.onerror = null;
-    if (this.src.endsWith(".jpg")) {
-      this.src = this.src.replace(/\.jpg$/, ".jpeg");
-    } else if (this.src.endsWith(".jpeg")) {
-      this.src = this.src.replace(/\.jpeg$/, ".jpg");
-    }
-  };
+function saveNatalReturn(cardId) {
+  try {
+    sessionStorage.setItem(NATAL_RETURN_KEY, cardId);
+  } catch {
+    // ignore
+  }
+}
+
+function readAndClearNatalReturn() {
+  try {
+    const val = sessionStorage.getItem(NATAL_RETURN_KEY);
+    if (val) sessionStorage.removeItem(NATAL_RETURN_KEY);
+    return val;
+  } catch {
+    return null;
+  }
 }
 
 function initTopbarScroll() {
   const topbar = document.getElementById("topbar");
+  const mobileNav = document.querySelector(".natal-mobile-nav-wrapper");
   if (!topbar) return;
 
-  let lastScroll = 0;
+  const syncHeights = () => {
+    const topbarHeight = Math.round(topbar.getBoundingClientRect().height);
+    if (topbarHeight > 0) {
+      document.documentElement.style.setProperty("--topbar-height", `${topbarHeight}px`);
+    }
+    const mobileNavHeight =
+      mobileNav && getComputedStyle(mobileNav).display !== "none"
+        ? Math.round(mobileNav.getBoundingClientRect().height)
+        : 0;
+    document.documentElement.style.setProperty("--natal-mobile-nav-height", `${mobileNavHeight}px`);
+  };
+
+  let lastScroll = window.scrollY;
+  let ticking = false;
   const scrollThreshold = 30;
   const appearTopBarThreshold = 420;
 
-  window.addEventListener("scroll", () => {
+  const updateTopbarState = () => {
     const currentScroll = window.scrollY;
     const scrollAmount = Math.abs(currentScroll - lastScroll);
 
     if (currentScroll < appearTopBarThreshold) {
       topbar.classList.remove("hidden");
       topbar.classList.add("clear");
+      document.documentElement.classList.remove("topbar-is-hidden");
       lastScroll = currentScroll;
+      ticking = false;
       return;
     }
 
     if (scrollAmount < scrollThreshold) {
       lastScroll = currentScroll;
+      ticking = false;
       return;
     }
 
     if (currentScroll > lastScroll) {
       topbar.classList.add("hidden");
+      document.documentElement.classList.add("topbar-is-hidden");
     } else {
       topbar.classList.remove("hidden");
       topbar.classList.remove("clear");
+      document.documentElement.classList.remove("topbar-is-hidden");
     }
     lastScroll = currentScroll;
+    ticking = false;
+  };
+
+  syncHeights();
+  window.addEventListener("resize", syncHeights, { passive: true });
+  window.addEventListener("load", syncHeights, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateTopbarState);
+      }
+    },
+    { passive: true }
+  );
+}
+
+function initNatalScrollspy() {
+  const navLinks = Array.from(
+    document.querySelectorAll('.natal-mobile-nav-chip[href^="#"], #navbar.natal-navbar a[href^="#"]')
+  );
+  const sectionIds = Array.from(
+    new Set(navLinks.map((a) => a.getAttribute("href").slice(1)).filter(Boolean))
+  );
+  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  if (sections.length === 0) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length === 0) return;
+      const activeId = visible[0].target.id;
+      navLinks.forEach((link) => {
+        const isMatch = link.getAttribute("href") === `#${activeId}`;
+        link.classList.toggle("is-active", isMatch);
+        if (isMatch) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    },
+    { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
+}
+
+function initNatalSmartFloat() {
+  const floatBtn = document.querySelector(".natal-whatsapp-float");
+  const hero = document.querySelector(".natal-hero");
+  if (!floatBtn || !hero) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const heroVisible = entries.some((e) => e.isIntersecting);
+      floatBtn.classList.toggle("is-hidden", heroVisible);
+    },
+    { threshold: 0.15 }
+  );
+  observer.observe(hero);
+}
+
+function syncNatalExtrasFromSource() {
+  if (!Array.isArray(extras)) return;
+  const extrasById = Object.fromEntries(extras.map((e) => [e.id, e]));
+  document.querySelectorAll(".natal-extra-card[data-extra-id]").forEach((card) => {
+    const extra = extrasById[card.dataset.extraId];
+    if (!extra) return;
+    const titleEl = card.querySelector("h3.title");
+    const descEl = card.querySelector(".extra-desc");
+    const priceEl = card.querySelector(".price");
+    if (titleEl) titleEl.textContent = extra.title;
+    if (descEl) descEl.textContent = extra.description;
+    if (priceEl) {
+      priceEl.innerHTML = `R$ ${extra.price}${extra.unit ? ` <span class="price-unit">${extra.unit}</span>` : ""}`;
+    }
   });
 }
 
@@ -77,27 +181,34 @@ function populateTwinkleLights(containerId, count) {
   }
 }
 
-function createChristmasBasketCard(product) {
+function createChristmasBasketCard(product, index) {
   const isFeatured = product.id === "encanto-de-natal";
   const card = document.createElement("article");
   card.className = `natal-basket-card${isFeatured ? " natal-basket-card-featured" : ""}`;
   card.id = `card-${product.id}`;
 
-  // Media (foto limpa e clicável para abrir os detalhes)
+  const detailUrl = `cesta.html?id=${product.id}&from=natal`;
+
+  // Media (WebP responsivo, foto limpa e clicável)
   const media = document.createElement("div");
   media.className = "natal-basket-media";
 
   const mediaLink = document.createElement("a");
   mediaLink.className = "natal-basket-media-link";
-  mediaLink.href = `cesta.html?id=${product.id}&from=natal`;
+  mediaLink.href = detailUrl;
   mediaLink.setAttribute("aria-label", `Ver detalhes de ${product.title}`);
+  mediaLink.addEventListener("click", () => saveNatalReturn(card.id));
 
-  const img = document.createElement("img");
-  img.className = "natal-basket-image";
-  img.alt = product.title;
-  img.loading = "lazy";
-  setImageWithFallback(img, product.images[0]);
-  mediaLink.appendChild(img);
+  mediaLink.appendChild(
+    createPictureElement(product.images[0], {
+      alt: product.title,
+      className: "natal-basket-image",
+      sizes: "(max-width: 768px) 92vw, 540px",
+      width: 600,
+      height: 800,
+      loading: index < 2 ? "eager" : "lazy"
+    })
+  );
   media.appendChild(mediaLink);
 
   // Body
@@ -131,8 +242,7 @@ function createChristmasBasketCard(product) {
   itemsList.className = "natal-basket-items-list";
 
   const previewLimit = 4;
-  const itemsToPreview = product.items.slice(0, previewLimit);
-  itemsToPreview.forEach((item) => {
+  product.items.slice(0, previewLimit).forEach((item) => {
     const li = document.createElement("li");
     li.textContent = item.text;
     itemsList.appendChild(li);
@@ -145,7 +255,8 @@ function createChristmasBasketCard(product) {
     const remaining = product.items.length - previewLimit;
     const more = document.createElement("div");
     more.className = "natal-basket-items-more";
-    more.innerHTML = `+ ${remaining} ${remaining === 1 ? "item" : "itens"} · <a href="cesta.html?id=${product.id}&from=natal" class="natal-items-more-link">Ver mais</a>`;
+    more.innerHTML = `+ ${remaining} ${remaining === 1 ? "item" : "itens"} · <a href="${detailUrl}" class="natal-items-more-link">Ver mais</a>`;
+    more.querySelector("a").addEventListener("click", () => saveNatalReturn(card.id));
     itemsBox.appendChild(more);
   }
 
@@ -168,20 +279,20 @@ function createChristmasBasketCard(product) {
   const actions = document.createElement("div");
   actions.className = "natal-basket-actions";
 
-  const whatsappMsg = encodeURIComponent(
-    `Olá! Quero saber sobre a disponibilidade da cesta de Natal ${product.title} (R$ ${product.price}). 🎄`
-  );
   const whatsappBtn = document.createElement("a");
   whatsappBtn.className = "natal-btn-whatsapp-card";
-  whatsappBtn.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${whatsappMsg}`;
+  whatsappBtn.href = buildWhatsAppUrl(
+    `Olá! Quero saber sobre a disponibilidade da cesta de Natal ${product.title} (R$ ${product.price}).`
+  );
   whatsappBtn.target = "_blank";
   whatsappBtn.rel = "noopener noreferrer";
-  whatsappBtn.innerHTML = `<img src="img/icons/whatsapp.svg" alt="WhatsApp" /><span>Encomendar no WhatsApp</span>`;
+  whatsappBtn.innerHTML = `${icon("whatsapp")}<span>Encomendar no WhatsApp</span>`;
 
   const detailsBtn = document.createElement("a");
   detailsBtn.className = "natal-btn-details-link";
-  detailsBtn.href = `cesta.html?id=${product.id}&from=natal`;
-  detailsBtn.innerHTML = `Ver detalhes e fotos <span aria-hidden="true">→</span>`;
+  detailsBtn.href = detailUrl;
+  detailsBtn.innerHTML = `<span>Ver detalhes e personalizar</span>${icon("arrowRight")}`;
+  detailsBtn.addEventListener("click", () => saveNatalReturn(card.id));
 
   actions.appendChild(whatsappBtn);
   actions.appendChild(detailsBtn);
@@ -201,6 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTopbarScroll();
   populateTwinkleLights("natal-hero-lights", 26);
   populateTwinkleLights("natal-bulk-lights", 10);
+  syncNatalExtrasFromSource();
 
   const root = document.getElementById("natal-baskets-root") || document.getElementById("vitrine-natal");
   if (!root) {
@@ -214,8 +326,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const grid = document.createElement("div");
   grid.className = "natal-baskets-grid";
 
-  natalProducts.forEach((product) => {
-    grid.appendChild(createChristmasBasketCard(product));
+  natalProducts.forEach((product, index) => {
+    grid.appendChild(createChristmasBasketCard(product, index));
   });
 
   const disclaimer = document.createElement("p");
@@ -224,4 +336,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   root.appendChild(grid);
   root.appendChild(disclaimer);
+
+  initNatalScrollspy();
+  initNatalSmartFloat();
+
+  // Restaurar retorno suave de cesta.html?from=natal
+  const savedCardId = readAndClearNatalReturn();
+  const hashId = window.location.hash ? window.location.hash.slice(1) : "";
+  const targetId = hashId.startsWith("card-") ? hashId : savedCardId;
+  if (targetId) {
+    requestAnimationFrame(() => {
+      const card = document.getElementById(targetId);
+      if (card) {
+        card.scrollIntoView({ behavior: "auto", block: "center" });
+        card.classList.add("card-returned");
+        setTimeout(() => card.classList.remove("card-returned"), 2200);
+      }
+    });
+  }
 });

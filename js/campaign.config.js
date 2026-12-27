@@ -6,7 +6,7 @@
  * basta atualizar as propriedades deste objeto.
  */
 export const activeCampaign = {
-  enabled: true,
+  enabled: false,
   id: "natal-2026",
   name: "Natal",
   theme: "natal",
@@ -31,8 +31,8 @@ export const activeCampaign = {
   // Destaque visual na barra de atalhos rápidos (Category Nav)
   categoryNavHighlight: {
     categorySlug: "natal",
-    badgeText: "Especial 🎄",
-    chipText: "🎄 Especial de Natal"
+    badgeText: "Especial",
+    chipText: "Especial de Natal"
   },
 
   // IDs dos produtos sazonais vinculados

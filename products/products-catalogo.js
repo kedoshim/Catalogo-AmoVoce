@@ -5,7 +5,7 @@ export const products = [
     category: "cafe-da-manha",
     categoryName: "Café da Manhã e Acolhimento",
     price: "169,90",
-    tag: "Mais Vendida",
+    tag: "",
     tagline: "Uma pausa deliciosa para começar o dia com carinho.",
     description: "Uma experiência completa, com uma seleção variada de sabores doces e salgados, preparada para transformar carinho em um presente inesquecível.",
     signaturePhrase: "Acompanha decoração artesanal exclusiva Amo Você, com laços de cetim, detalhes delicados e acabamento cuidadosamente preparado à mão.",
@@ -45,6 +45,11 @@ export const products = [
       "Presente afetivo para familiares, amigos queridos e colegas",
       "Comemorações especiais que merecem um início de dia inesquecível"
     ],
+    cardMeta: {
+      summary: "17 itens • Com flor natural",
+      serves: "1–2 pessoas",
+      filters: ["com-flores", "aniversario"]
+    },
     images: [
       "img/catalogo/amoCafezinho/capa.jpg",
       "img/catalogo/amoCafezinho/1.jpg",
@@ -61,7 +66,7 @@ export const products = [
     category: "cafe-da-manha",
     categoryName: "Café da Manhã e Acolhimento",
     price: "179,90",
-    tag: "Sabores Artesanais",
+    tag: "",
     tagline: "Uma experiência completa para quem gosta de variedade e carinho em cada detalhe.",
     description: "Uma combinação especial de sabores doces e salgados, preparada para transformar carinho em um presente inesquecível. Perfeita para quem não abre mão da fartura e variedade.",
     signaturePhrase: "Acompanha decoração artesanal exclusiva Amo Você, com laços de cetim, detalhes delicados e acabamento cuidadosamente preparado à mão.",
@@ -98,6 +103,11 @@ export const products = [
       "Quem procura uma cesta farta com frios nobres, pães e doces",
       "Presente marcante para ocasiões importantes e homenagens"
     ],
+    cardMeta: {
+      summary: "14 itens • Frios, pães e brownie",
+      serves: "1–2 pessoas",
+      filters: ["aniversario"]
+    },
     images: [
       "img/catalogo/amoAfeto/1.jpg",
       "img/catalogo/amoAfeto/2.jpg",
@@ -113,7 +123,7 @@ export const products = [
     category: "cafe-da-manha",
     categoryName: "Café da Manhã e Acolhimento",
     price: "199,90",
-    tag: "Momentos Especiais",
+    tag: "",
     tagline: "Uma experiência completa para desacelerar e aproveitar momentos especiais.",
     description: "Uma combinação delicada de frutas frescas, iogurte, granola, mel e delícias artesanais preparada para transformar um simples café em um momento sublime de puro carinho e cumplicidade.",
     signaturePhrase: "Acompanha decoração artesanal exclusiva Amo Você, com laços de cetim, detalhes delicados e acabamento cuidadosamente preparado à mão.",
@@ -153,6 +163,11 @@ export const products = [
       "Para quem valoriza um café da manhã aconchegante com flores naturais",
       "Momentos especiais que pedem calma, doçura e afeto"
     ],
+    cardMeta: {
+      summary: "16 itens • Flor natural e mel",
+      serves: "2 pessoas",
+      filters: ["com-flores", "romantico", "aniversario"]
+    },
     images: [
       "img/catalogo/amoEstar/1.jpg",
       "img/catalogo/amoEstar/2.jpg",
@@ -167,7 +182,7 @@ export const products = [
     category: "bem-estar",
     categoryName: "Bem-Estar",
     price: "189,90",
-    tag: "Favorita para Recuperação",
+    tag: "",
     tagline: "O perfume das frutas frescas, a beleza das cores e o carinho em cada detalhe.",
     description: "Uma combinação especial de frutas frescas da estação, acompanhadas por delícias artesanais e detalhes preparados com carinho para tornar o dia de alguém ainda mais especial, saudável e acolhedor.",
     signaturePhrase: "Acompanha decoração artesanal exclusiva Amo Você, com laços de cetim, detalhes delicados e acabamento cuidadosamente preparado à mão.",
@@ -205,6 +220,11 @@ export const products = [
       "Quem prefere frutas frescas, leveza e sabores naturais",
       "Um gesto delicado de cuidado e bem-estar para qualquer momento"
     ],
+    cardMeta: {
+      summary: "14 itens • 6 frutas frescas e flor",
+      serves: "1–2 pessoas",
+      filters: ["com-flores", "recuperacao"]
+    },
     images: [
       "img/catalogo/amoFrutas/capa.jpg",
       "img/catalogo/amoFrutas/1.jpg",
@@ -220,7 +240,7 @@ export const products = [
     category: "bem-estar",
     categoryName: "Bem-Estar",
     price: "209,90",
-    tag: "Equilíbrio e Sabor",
+    tag: "",
     secondaryTag: "Opção Sem Açúcar",
     tagline: "Uma experiência equilibrada para quem valoriza bem-estar sem abrir mão do sabor.",
     description: "Uma cesta pensada para quem aprecia escolhas mais leves, com frutas frescas, bolo de banana sem açúcar e acompanhamentos preparados com carinho para um momento de pleno equilíbrio e bem-estar.",
@@ -260,6 +280,11 @@ export const products = [
       "Quem busca demonstrar afeto respeitando hábitos saudáveis",
       "Presente carinhoso e elegante para mães, pais e avós"
     ],
+    cardMeta: {
+      summary: "14 itens • Zero açúcar e pão de queijo",
+      serves: "1–2 pessoas",
+      filters: ["sem-acucar", "com-flores", "recuperacao"]
+    },
     images: [
       "img/catalogo/amoLeveza/1.jpg",
       "img/catalogo/amoLeveza/2.jpg",
@@ -273,7 +298,7 @@ export const products = [
     category: "doces-e-carinho",
     categoryName: "Doces e Carinho",
     price: "139,90",
-    tag: "Chocolate & Carinho",
+    tag: "",
     tagline: "Um carinho em forma de chocolate, flores e sabores especiais.",
     description: "Uma combinação irresistível de chocolate, carinho e delicadeza. Para quem ama chocolate e valoriza uma apresentação delicada, doce e cheia de afeto.",
     signaturePhrase: "Acompanha decoração artesanal exclusiva Amo Você, com laços de cetim, detalhes delicados e acabamento cuidadosamente preparado à mão.",
@@ -306,6 +331,11 @@ export const products = [
       "Quem busca uma lembrança afetiva, linda e com ótimo custo-benefício",
       "Ideal para agradecer, demonstrar carinho ou alegrar a rotina de alguém"
     ],
+    cardMeta: {
+      summary: "10 itens • Bolo, bombons e flor",
+      serves: "1 pessoa",
+      filters: ["ate-160", "com-flores", "aniversario"]
+    },
     images: [
       "img/catalogo/amoBombons/1.jpg",
       "img/catalogo/amoBombons/2.jpg",
@@ -320,7 +350,7 @@ export const products = [
     category: "doces-e-carinho",
     categoryName: "Doces e Carinho",
     price: "199,90",
-    tag: "Delicado e Marcante",
+    tag: "",
     tagline: "Pequenos gestos que transformam o dia.",
     description: "Uma combinação especial de café, chocolate e sabores artesanais preparada para demonstrar carinho de forma delicada, inesquecível e profundamente acolhedora.",
     signaturePhrase: "Acompanha decoração artesanal exclusiva Amo Você, com laços de cetim, detalhes delicados e acabamento cuidadosamente preparado à mão.",
@@ -359,6 +389,11 @@ export const products = [
       "Amantes de café nobre combinado com chocolates e pães artesanais",
       "Um presente acolhedor e cheio de significado"
     ],
+    cardMeta: {
+      summary: "15 itens • Drip coffee e Nutella",
+      serves: "1–2 pessoas",
+      filters: ["romantico", "aniversario"]
+    },
     images: [
       "img/catalogo/simplesAmor/1.jpg",
       "img/catalogo/simplesAmor/2.jpg",
@@ -374,7 +409,7 @@ export const products = [
     category: "doces-e-carinho",
     categoryName: "Doces e Carinho",
     price: "189,90",
-    tag: "Presente Afetivo",
+    tag: "",
     tagline: "Para celebrar os pequenos momentos que merecem ser lembrados.",
     description: "Mais que uma cesta, uma coleção de delicadezas, perfeita para transformar pequenos momentos em lembranças inesquecíveis. Uma combinação rica de sabores que convida a desacelerar e aproveitar cada instante.",
     signaturePhrase: "Acompanha decoração artesanal exclusiva Amo Você, com laços de cetim, detalhes delicados e acabamento cuidadosamente preparado à mão.",
@@ -392,12 +427,10 @@ export const products = [
       { text: "Fechamento delicado com celofane e acabamento feito à mão" }
     ],
     highlights: [
-      "Um presente delicado para transformar carinho em lembrança.",
-      "Pequenos gestos, grandes demonstrações de afeto.",
-      "Criada para encantar quem mora no coração.",
-      "Uma forma especial de dizer: lembrei de você.",
-      "Cada detalhe escolhido para emocionar e surpreender.",
-      "Mais que um presente, uma experiência de carinho em cada detalhe."
+      "Caixote rústico de madeira reutilizável 30x20 com acabamento em kraft e fitas",
+      "Equilíbrio de salgados (mini folhados, croissants e Pringles) e doces artesanais",
+      "Brownie recheado, barra de chocolate especial e biscoitos amanteigados",
+      "Suco 100% natural pronto para beber em garrafa de vidro"
     ],
     occasions: [
       { label: "Pequenos Momentos Especiais" },
@@ -406,14 +439,15 @@ export const products = [
       { label: "Sessão de Filmes e Descanso" }
     ],
     targetAudience: [
-      "Quem quer fazer uma lembrança carinhosa, sem a formalidade de uma cesta grande.",
-      "Pessoas que desejam presentear uma amiga, professora, madrinha, vizinha ou colega de trabalho.",
-      "Quem quer agradecer alguém de forma elegante.",
-      "Clientes que procuram um presente para “só porque lembrei de você”.",
-      "Pessoas que valorizam presentes afetivos",
-      "Quem busca um presente delicado para aniversários, visitas, alta médica, formaturas, acolhimento ou demonstrações de carinho.",
-      "Um presente descontraído e carinhoso para qualquer hora do dia"
+      "Quem busca uma lembrança afetiva e charmosa sem a formalidade de uma cesta grande",
+      "Ideal para presentear amigas, professoras, madrinhas ou colegas de trabalho",
+      "Perfeita para agradecer, celebrar amizades ou surpreender com um 'lembrei de você'"
     ],
+    cardMeta: {
+      summary: "11 itens • Caixote rústico doces + salgados",
+      serves: "1–2 pessoas",
+      filters: ["aniversario"]
+    },
     images: [
       "img/catalogo/amoMomentos/capa.jpg",
       "img/catalogo/amoMomentos/1.jpg"
@@ -425,7 +459,7 @@ export const products = [
     category: "celebracao",
     categoryName: "Celebração",
     price: "269,90",
-    tag: "Comemorações",
+    tag: "",
     tagline: "Uma mini mesa de café da manhã preparada para celebrar momentos especiais com sabor, carinho e encanto.",
     description: "Uma experiência completa, generosa e inesquecível para transformar aniversários e grandes datas em momentos memoráveis. Serve até 3 pessoas com extrema fartura e requinte.",
     signaturePhrase: "Acompanha decoração artesanal exclusiva Amo Você, com laços de cetim, detalhes delicados e acabamento cuidadosamente preparado à mão.",
@@ -468,6 +502,11 @@ export const products = [
       "Famílias ou casais que desejam uma mesa de café da manhã afetiva",
       "Comemorações que exigem um presente inesquecível e sofisticado"
     ],
+    cardMeta: {
+      summary: "21 itens • Serve até 3 pessoas",
+      serves: "Até 3 pessoas",
+      filters: ["aniversario", "compartilhar"]
+    },
     images: [
       "img/catalogo/amoCelebrar/111.jpg",
       "img/catalogo/amoCelebrar/222.jpg",
@@ -481,7 +520,7 @@ export const products = [
     category: "infantil",
     categoryName: "Infantil",
     price: "159,90",
-    tag: "Diversão e Cores",
+    tag: "",
     tagline: "Uma explosão de cores, sabores e diversão para encantar os pequenos.",
     description: "Uma cesta divertida, colorida e cheia de magia para tornar o aniversário ou dia especial das crianças memorável e repleto de sorrisos doces.",
     signaturePhrase: "Acompanha decoração artesanal exclusiva Amo Você, com laços de cetim, detalhes delicados e acabamento cuidadosamente preparado à mão.",
@@ -517,6 +556,11 @@ export const products = [
       "Pais, tios e padrinhos que querem ver o brilho nos olhos dos pequenos",
       "Presente lúdico, afetuoso e perfeito para registrar fotos memoráveis"
     ],
+    cardMeta: {
+      summary: "14 itens • Kinder Ovo e balas Fini",
+      serves: "Infantil",
+      filters: ["ate-160", "aniversario"]
+    },
     images: [
       "img/catalogo/belaInfancia/1.jpg",
       "img/catalogo/belaInfancia/2.jpg",
@@ -529,7 +573,7 @@ export const products = [
     category: "happy-hour",
     categoryName: "Happy Hour",
     price: "179,90",
-    tag: "Happy Hour",
+    tag: "",
     tagline: "Ideal para quem ama petiscos, aperitivos e uma boa cerveja gelada.",
     description: "A combinação perfeita de petiscos, aperitivos crocantes e cerveja gelada para celebrar momentos especiais, aniversários, conquistas ou simplesmente brindar à vida com quem se gosta.",
     signaturePhrase: "Acompanha decoração artesanal exclusiva Amo Você, com laços de cetim, detalhes delicados e acabamento cuidadosamente preparado à mão.",
@@ -565,6 +609,11 @@ export const products = [
       "Amigos e colegas de trabalho para brindar aniversários e vitórias",
       "Perfeito para quem adora relaxar com aperitivos saborosos e cerveja gelada"
     ],
+    cardMeta: {
+      summary: "13 itens • 2 Heineken + petiscos",
+      serves: "1–2 pessoas",
+      filters: ["happy-hour", "aniversario"]
+    },
     images: [
       "img/catalogo/amoPetiscos/capa.jpg",
       "img/catalogo/amoPetiscos/1.jpg",
@@ -608,6 +657,11 @@ export const products = [
       "Empresas, equipes, professores e amigos ocultos de fim de ano"
     ],
     allowedExtras: ["foto-polaroid"],
+    cardMeta: {
+      summary: "4 itens • Casinha + Ferrero Rocher",
+      serves: "Lembrança",
+      filters: ["ate-160", "natal"]
+    },
     images: [
       "img/natal-26/vila.jpeg"
     ]
@@ -647,6 +701,11 @@ export const products = [
       "Apreciadores de cappuccino, biscoitinhos e momentos de aconchego"
     ],
     allowedExtras: ["foto-polaroid"],
+    cardMeta: {
+      summary: "7 itens • Caneca natalina + cappuccino",
+      serves: "Presente",
+      filters: ["ate-160", "natal"]
+    },
     images: [
       "img/natal-26/lembranca.jpeg",
       "img/natal-26/detalhes_caneca.jpeg"
@@ -685,6 +744,11 @@ export const products = [
       "Apaixonados por brownie, chocolate cremoso e biscoitos artesanais"
     ],
     allowedExtras: ["foto-polaroid", "nome-escrito"],
+    cardMeta: {
+      summary: "5 itens • Caixa MDF + brownie",
+      serves: "Presente",
+      filters: ["ate-160", "natal"]
+    },
     images: [
       "img/natal-26/abraco.jpeg"
     ]
@@ -727,6 +791,11 @@ export const products = [
       "Presentear pessoas muito especiais com itens duráveis e sabores inesquecíveis"
     ],
     allowedExtras: ["foto-polaroid", "nome-escrito"],
+    cardMeta: {
+      summary: "10 itens • Caixa MDF + caneca + panetone",
+      serves: "Presente completo",
+      filters: ["ate-160", "natal"]
+    },
     images: [
       "img/natal-26/encanto_1.jpeg",
       "img/natal-26/encanto_2.jpeg"
