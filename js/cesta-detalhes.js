@@ -1,5 +1,6 @@
 import { products, extras } from "../products/products-catalogo.js";
 import { activeCampaign } from "./campaign.config.js";
+import { googleProfile } from "../products/reviews.js";
 import { icon } from "./icons.js";
 import {
   createPictureElement,
@@ -500,6 +501,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <li>${icon("mapPin")}<span>Juiz de Fora - MG • Frete por bairro</span></li>
     <li>${icon("clock")}<span>Antecedência recomendada: 24h</span></li>
     <li>${icon("gift")}<span>Cartão com sua mensagem incluso</span></li>
+    <li class="detail-google-rating"><span class="review-stars" aria-hidden="true">★★★★★</span><span>${googleProfile.rating} no Google • <a href="${googleProfile.mapsUrl}" target="_blank" rel="noopener noreferrer">Ver avaliações</a></span></li>
   `;
 
   infoCol.appendChild(badgeRow);
@@ -758,7 +760,7 @@ document.addEventListener("DOMContentLoaded", () => {
     relatedSection.innerHTML = `
       <div class="detail-section-header">
         <h2 class="detail-section-title">${icon("gift", "ui-icon section-heading-icon")}<span>Compare também</span></h2>
-        <p class="detail-section-subtitle">Outras opções para ajudar na sua escolha sem precisar voltar ao topo do catálogo:</p>
+        <p class="detail-section-subtitle">Outras cestas que também podem encantar:</p>
       </div>
       <div class="detail-related-grid" id="detail-related-grid"></div>
     `;

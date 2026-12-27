@@ -152,7 +152,7 @@ function initCampaign(campaign) {
 
     const pillIcon = campaign.theme === "natal" ? icon("tree") : icon("sparkles");
     heroPill.innerHTML = `${pillIcon} <strong>Especial ${campaign.name}</strong> • ${campaign.dates || "Edição Limitada"} ${icon("arrowRight")}`;
-    heroContent.insertBefore(heroPill, heroTitle);
+    heroTitle.before(heroPill);
   }
 
   // 2. Category Nav Highlight (sem animação pulsante infinita)

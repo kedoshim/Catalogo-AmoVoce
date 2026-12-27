@@ -1,4 +1,5 @@
 import { products } from "../products/products-catalogo.js";
+import { googleProfile, reviews } from "../products/reviews.js";
 import fs from "fs";
 import path from "path";
 
@@ -83,6 +84,14 @@ products.forEach((product, idx) => {
   }
 });
 
+// Avaliações do Google
+if (!googleProfile.rating || !(googleProfile.totalReviews > 0)) errors.push("Nota ou total de avaliações do Google ausente");
+if (reviews.length < 3) errors.push("Esperava ao menos 3 avaliações em destaque");
+reviews.forEach((review, idx) => {
+  if (!review.author || !review.text || !review.date) errors.push(`Avaliação ${idx + 1} incompleta`);
+  if (!(review.rating >= 1 && review.rating <= 5)) errors.push(`Avaliação ${idx + 1} com nota inválida`);
+});
+
 // 4. Validar Arquivos HTML e Referências
 const checkFile = (filePath) => {
   if (!fs.existsSync(filePath)) {
@@ -103,6 +112,9 @@ if (indexHtml) {
   if (!indexHtml.includes("id=\"vitrine\"")) errors.push("index.html não possui container #vitrine");
   if (!indexHtml.includes("id=\"extras\"")) errors.push("index.html não possui seção #extras");
   if (!indexHtml.includes("id=\"instrucoes\"")) errors.push("index.html não possui seção #instrucoes");
+  if (!indexHtml.includes("id=\"avaliacoes\"")) errors.push("index.html não possui seção #avaliacoes");
+  if (!indexHtml.includes("id=\"duvidas\"")) errors.push("index.html não possui seção #duvidas");
+  if (!indexHtml.includes("js/reviews.js")) errors.push("index.html não referencia js/reviews.js");
   if (!indexHtml.includes("whatsapp-float")) errors.push("index.html não possui botão flutuante de WhatsApp");
 }
 
