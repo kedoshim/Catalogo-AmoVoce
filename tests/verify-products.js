@@ -9,7 +9,7 @@ const expectedSlugs = [
   "amo-frutas",
   "amo-leveza",
   "amo-bombons",
-  "simples-amor",
+  "manha-feliz",
   "amo-momentos",
   "amo-celebrar",
   "bela-infancia",

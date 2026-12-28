@@ -345,19 +345,18 @@ export const products = [
     ]
   },
   {
-    id: "simples-amor",
-    title: "Simples Amor",
+    id: "manha-feliz",
+    title: "Manhã Feliz",
     category: "doces-e-carinho",
     categoryName: "Doces e Carinho",
     price: "199,90",
     tag: "",
-    tagline: "Pequenos gestos que transformam o dia.",
-    description: "Uma combinação especial de café, chocolate e sabores artesanais preparada para demonstrar carinho de forma delicada, inesquecível e profundamente acolhedora.",
-    signaturePhrase: "Acompanha decoração artesanal exclusiva Amo Você, com laços de cetim, detalhes delicados e acabamento cuidadosamente preparado à mão.",
+    tagline: "Porque felicidade, quando chega de manhã, dura o dia inteiro.",
+    description: "Tem manhã que já nasce com sorriso. A Manhã Feliz foi criada para esses dias: aniversário de quem você ama, um “lembrei de você” sem motivo, ou aquele carinho que chega antes do café esfriar.",
+    signaturePhrase: "Tudo montado à mão, com cartão personalizado escrito pela Amo Você, em cesta MDF reutilizável 30x20 decorada.",
     items: [
       { text: "Drip Coffee Gourmet 100% Arábica (café individual)" },
       { text: "Cappuccino em pó especial" },
-      { text: "Queijo processado Polenguinho" },
       { text: "Suco integral de uva ou laranja" },
       { text: "Frutas frescas da estação selecionadas (uva e morango)" },
       { text: "Mini baguete artesanal com crosta de parmesão" },
@@ -367,7 +366,7 @@ export const products = [
       { text: "Creme de avelã com cacau (Nutella)" },
       { text: "Chocolate selecionado" },
       { text: "Brownie recheado artesanal" },
-      { text: "Cartão de felicitações com sua mensagem personalizada" },
+      { text: "Cartão personalizado escrito pela Amo Você" },
       { text: "Cesta MDF reutilizável 30x20 decorada" },
       { text: "Fechamento delicado com celofane e acabamento feito à mão" }
     ],
@@ -379,20 +378,20 @@ export const products = [
       "Apresentação artesanal e exclusiva Amo Você"
     ],
     occasions: [
-      { label: "Romântico / Declaração de Amor" },
-      { label: "Aniversários de Namoro / Casamento" },
-      { label: "Datas Especiais" },
+      { label: "Aniversários" },
+      { label: "Lembrei de Você" },
+      { label: "Carinho Matinal" },
       { label: "Agradecimento Carinhoso" }
     ],
     targetAudience: [
-      "Quem quer surpreender a pessoa amada com gestos marcantes",
-      "Amantes de café nobre combinado com chocolates e pães artesanais",
-      "Um presente acolhedor e cheio de significado"
+      "Quem quer surpreender alguém especial logo no começo do dia, antes do café esfriar",
+      "Amantes de café gourmet combinado com chocolates, Nutella e pães artesanais",
+      "Presente afetuoso para aniversários, datas especiais ou um carinho sem motivo"
     ],
     cardMeta: {
-      summary: "15 itens • Drip coffee e Nutella",
+      summary: "14 itens • Drip coffee e Nutella",
       serves: "1–2 pessoas",
-      filters: ["romantico", "aniversario"]
+      filters: ["aniversario", "romantico"]
     },
     images: [
       "img/catalogo/simplesAmor/1.jpg",

@@ -121,8 +121,13 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
+  const LEGACY_PRODUCT_IDS = {
+    "simples-amor": "manha-feliz"
+  };
+
   const urlParams = new URLSearchParams(window.location.search);
-  const productId = urlParams.get("id");
+  const rawProductId = urlParams.get("id");
+  const productId = LEGACY_PRODUCT_IDS[rawProductId] || rawProductId;
   const from = urlParams.get("from");
   const product = products.find((p) => p.id === productId);
 
